@@ -1,0 +1,2105 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,xurl}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Continuous Phase Transition Proven for Classical XY and Heisenberg Magnets in 3D and Higher},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\title[Continuous Phase Transition in XY and Heisenberg Magnets]{Continuous Phase Transition Proven for Classical XY and Heisenberg Magnets in 3D and Higher}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B26; Secondary 82B20, 60K35, 82B05}
+\keywords{XY model, classical Heisenberg model, spontaneous magnetization, continuous phase transition, Gibbs states, random currents, infrared bound}
+
+\begin{document}
+\raggedbottom
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25484460}{December 21, 2026, 10:44 UTC}\footnotemark[1]
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove that spontaneous magnetization vanishes continuously at the
+onset of order in the nearest-neighbor classical XY and Heisenberg
+ferromagnets on $\mathbb Z^d$ for every $d\ge3$. At and below the
+critical inverse temperature there is a unique translation-invariant
+Gibbs state. It is extremal among all Gibbs states and its spin
+correlation at distance $r$ is $O(r^{2-d})$. Invariance under just
+$d-1$ linearly independent lattice translations suffices for uniqueness.
+We also obtain convergence for arbitrary boundary spins in a closed
+semicircle for XY and in the intersection of two fixed closed hemispheres
+with nonparallel normals for Heisenberg. Uniqueness among arbitrary
+Gibbs states at criticality remains open.
+The proof orders absolute spin projections by coupling their conditional
+quantiles. A random-current argument in a stationary environment then
+rules out order of the embedded Ising signs. A local sampling rule
+from independent labels gives the result with fewer translation
+symmetries.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\raggedright
+\item \textbf{2026-12-21, 10:42 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/v1}).
+\item \textbf{2026-12-21, 10:44 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25484460}{doi:10.5281/zenodo.25484460} (latest version at \href{https://doi.org/10.5281/zenodo.25484459}{doi:10.5281/zenodo.25484459}).
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{The transition}
+
+We establish three results for classical nearest-neighbor magnets in
+dimension at least three.
+\begin{itemize}
+\item The spontaneous magnetization is continuous at the transition
+for both the XY and Heisenberg models. We impose no hypothesis on
+the geometry of loops.
+\item At criticality the stationary state is extremal, and invariance
+under translations spanning a hyperplane already identifies it. We
+give geometric tests for possible states with less symmetry.
+\item The stationary spin correlation satisfies the pointwise
+infrared bound at criticality. Each lattice difference gives an
+additional inverse power of distance.
+\end{itemize}
+
+In the XY model
+each spin is a unit vector in a plane. In the classical Heisenberg model
+it is a unit vector in three-dimensional space. In either case,
+does long-range order disappear continuously as the magnet is heated?
+The infrared bound of Fr\"ohlich, Simon and Spencer~\cite{FSS}
+gives an ordered phase and controls fluctuations away from zero
+momentum. At the transition the bound leaves open a macroscopic
+component at zero momentum. Its absence in one state does not
+immediately exclude its presence in a different state.
+
+Fix $d\ge3$ and $n\in\{2,3\}$. At $x\in\mathbb Z^d$ let
+$S_x\in\mathbb S^{n-1}$, with uniform probability as the single-site
+reference law. The conditional weight in a finite set $\Lambda$ is
+\[
+ \exp\left(\beta\sum_{\langle x,y\rangle:\{x,y\}\cap\Lambda\ne\varnothing}
+ S_x\cdot S_y+h\sum_{x\in\Lambda}u\cdot S_x\right)
+\]
+for fixed exterior spins. Each unordered nearest-neighbor edge occurs
+once, $\beta\ge0$ and $u$ is a unit vector. A Gibbs state has these
+conditional laws in all finite sets. Unless otherwise indicated the
+field $h$ is zero. Write $p(\beta,h)$ for the pressure per site and let
+\[
+ m(\beta)=\partial_h^+p(\beta,0),\qquad
+ \beta_c=\inf\{\beta:m(\beta)>0\}.
+\]
+We use this onset definition without assuming a correlation inequality
+in the temperature of the Heisenberg model.
+
+\begin{theorem}\label{thm:main}
+For both models $0<\beta_c<\infty$ and
+\[
+             m(\beta_c)=0,\qquad \lim_{\beta\to\beta_c}m(\beta)=0.
+\]
+For each $0\le\beta\le\beta_c$ there is exactly one stationary
+(translation-invariant) Gibbs state $\mu_\beta$. It is $O(n)$-invariant,
+and
+\[
+                 \lim_{|x|\to\infty}\mu_\beta(S_0\cdot S_x)=0 .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:surface} reduces the required translation symmetries
+using the sampling result of Proposition~\ref{prop:coding}.
+Theorem~\ref{thm:decay} gives pointwise bounds including all mixed
+differences. Theorem~\ref{thm:caps} allows nonconstant exterior spins.
+It applies, for example, to fixed boundary spins all pointing
+in one direction. Uniqueness among stationary states does not by
+itself imply uniqueness with unrestricted boundary conditions.
+Theorem~\ref{thm:axes} gives a sufficient condition on the
+embedded sign systems for an arbitrary state to equal $\mu_\beta$.
+Theorem~\ref{thm:opposite} weakens this condition using only the
+geometry of the sampled spins. It forces a putative different
+extremal state to have infinite clusters of opposite signs, at each
+fixed projection direction in the XY model and at each fixed direction
+with at most one exceptional axis in the Heisenberg model.
+Proposition~\ref{prop:farcontacts} shows that even if these
+clusters coexist, finitely many nearest-neighbor contacts between
+opposite infinite clusters along the prescribed axes suffice for
+local convergence to $\mu_\beta$ at spatial infinity.
+
+The Ising random-current proof of continuity~\cite{ADS} uses two
+copies with different boundary conditions. For planar spins,
+Zhou Gang~\cite{Gang} obtains a conditional result involving directed
+loops. Our approach first chooses an axis and keeps the absolute
+projections on that axis. Their law varies between states. Two
+comparisons handle this variation.
+\begin{enumerate}
+\item For translation-ergodic Gibbs states the absolute projections at the same inverse temperature are
+stochastically ordered, even when the axes are different. A local reversal of their
+order has a strict cost. A coupling by successive quantiles bounds the
+total cost by a surface term.
+\item Given the projections in absolute value, the signs form an Ising
+system in random couplings. A weighted version of the two-current
+argument excludes order of the signs in a periodic limit from below.
+The resulting uniqueness passes to smaller absolute projections.
+\end{enumerate}
+Reflections in suitable hyperplanes then give internal symmetry.
+A second application of the first comparison within the transverse
+plane determines the joint absolute coordinates in the Heisenberg
+case. All the comparisons of bond energies used below are for
+one- or two-component spins.
+
+\section{A critical state with no magnetization}\label{sec:infrared}
+
+\begin{lemma}\label{lem:pressure}
+The spontaneous magnetization is the maximum of $\eta(u\cdot S_0)$
+over stationary zero-field Gibbs states $\eta$ at $\beta$. It is
+upper semicontinuous in $\beta$.
+\end{lemma}
+\begin{proof}
+Free boxes, periodic boxes and boxes with arbitrary fixed exterior
+have the same limiting log partition function per site. Indeed
+deleting all crossing bonds in a tiling by boxes of side $l$ costs
+at most $C\beta/l$ per site plus a vanishing remainder from untiled
+sites as the large box grows. This gives the limit by taking $l$
+large, and changing the outer boundary costs only a surface term.
+For a stationary Gibbs state, condition on the exterior and apply
+Jensen's inequality to the field tilt in the box. After averaging
+and passing to the limit we get
+\[
+          p(\beta,h)-p(\beta,0)\ge h\,\eta(u\cdot S_0).
+\]
+For the reverse inequality choose differentiability points $h_j$
+of the convex pressure decreasing to zero from above. For fixed
+$j$ the periodic derivatives converge to $\partial_h p(\beta,h_j)$
+by bounding them between difference quotients. They are the
+single-site expectations by stationarity. Choose a diagonal sequence
+of growing tori with derivative errors tending to zero. Every local
+limit is a stationary Gibbs state at zero field, by continuity of
+the finite-set kernels. Its projection mean equals $m(\beta)$ by
+one-sided continuity of convex derivatives in this limit.
+Compactness and the same continuity of the kernels with varying
+$\beta$ imply upper semicontinuity.
+\end{proof}
+
+We recall the infrared estimate of~\cite[Theorems 2.2--2.3]{FSS}.
+See also~\cite[Section 5.2]{Biskup} for the reflection argument.
+We give the proof with the coupling $J$ there equal to
+$\beta$ here. The comparison is with the gradient estimate obtained
+by differentiating (2.1) there twice, using a scalar test in one
+spin direction at a time. In particular the quadratic norm
+is the sum of the squared gradient components, as on p.~82
+of that reference. The factor
+$n$ below comes from summing these directions.
+Write $T=(\mathbb Z/L\mathbb Z)^d$ for
+an even torus with $L\ge4$, and let
+\[
+ C_T(x)=\langle S_0\cdot S_x\rangle_T,\qquad
+ \lambda(k)=2\sum_{j=1}^d(1-\cos k_j)
+\]
+at zero field. With unnormalized Fourier sums and reciprocal momenta
+in $[-\pi,\pi)^d$, one has
+\begin{equation}\label{eq:ir}
+ 0\le \widehat C_T(k)=|T|^{-1}\langle|\widehat S(k)|^2\rangle_T
+                 \le \frac{n}{\beta\lambda(k)}\qquad(k\ne0).
+\end{equation}
+Indeed integrate
+$\exp[-\frac{\beta}{2}\sum_{\langle x,y\rangle}
+ |(S_x-a_x)-(S_y-a_y)|^2]$
+against product surface probability, for arbitrary real vector shifts
+$a_x$. The integral reaches a maximum modulo constant shifts, since
+it tends to zero when some neighboring difference diverges.
+Among maximizers choose one with the most edges on which the shifts
+agree. Bisect the torus by a pair of parallel bond reflections.
+The integral squared is at most the product of the two integrals
+obtained by reflecting either half onto the other. This is
+Cauchy--Schwarz, since each crossing factor
+$\exp(-\beta|v-w|^2/2)$ is a positive definite kernel by its
+Gaussian Fourier representation. The internal factors are absorbed
+into the two half integrals, with the cross kernels paired by reflection.
+Both reflections must therefore maximize. In the sum of their
+agreement counts each internal agreement is counted twice and
+all crossing edges now agree twice. Any original crossing disagreement
+would contradict maximality. Every edge can be crossed in this way,
+so zero shifts maximize.
+Differentiating twice at zero along $a_x=t f_x u$ for a real
+scalar function $f$ and unit $u$ gives
+\[
+ \beta\left\langle
+  \left(\sum_x (u\cdot S_x)(-\Delta_T f)_x\right)^2
+ \right\rangle_T\le\sum_x f_x(-\Delta_T f)_x ,
+\]
+where $-\Delta_T$ is the graph Laplacian. Using sine and cosine
+modes and summing over the $n$ axes gives~\eqref{eq:ir}.
+
+\begin{lemma}\label{lem:frombelow}
+We have $0<\beta_c<\infty$. For each $0<\beta\le\beta_c$ there is a
+local limit $\mu$ of periodic zero-field measures with inverse
+temperatures tending to $\beta$, such that
+\[
+ \mu(S_0\cdot S_x)=\int e^{ik\cdot x} f(k)\,\frac{dk}{(2\pi)^d},
+ \qquad 0\le f(k)\le\frac{n}{\beta\lambda(k)}
+ \quad\text{almost everywhere}.
+\]
+In particular the second moment of the vector average over expanding
+cubes tends to zero.
+\end{lemma}
+
+\begin{proof}
+At small $\beta$ no Gibbs state can have a nonzero mean.
+Indeed, after fixing the absolute projections and transverse
+components the signs have ferromagnetic Ising conditional laws
+with bonds at most $\beta$. In a finite box the absolute mean is
+bounded by the all-plus boundary mean by stochastic comparison.
+For completeness, common uniform updates of one sign preserve
+the order since its probability of being positive is increasing
+in the neighboring signs. The finite chains converge to equilibrium.
+Couple the plus and minus chains in this order. The single-site
+disagreement probabilities in a stationary coupling for random
+single-site updates satisfy $p_x\le\beta\sum_{y\sim x}p_y$, by
+the Lipschitz bound on $\tanh$. Iteration from the boundary gives
+zero in the limit when $2d\beta<1$. The conditional sign identity
+is detailed in Section~\ref{sec:signs}.
+
+For any periodic limit at fixed $\beta>0$, the spectral probability
+measures $|T|^{-1}\sum_k\widehat C_T(k)\delta_k$ converge along the
+same sequence since every Fourier coefficient converges. Away from
+zero (and in fact for the sum omitting zero), the upper bound in
+\eqref{eq:ir} passes to the density bound in the statement, by
+Riemann sums. The contribution of $0<|k|<\epsilon$ to the bound
+is at most $C_d n\epsilon^{d-2}/\beta$ by summing lattice shells.
+Thus the only possible extra term is an atom at zero. Its mass is
+the limiting second moment of the spin average by dominated
+convergence of the squared normalized Fourier sums over the cubes.
+For large $\beta$ the upper bound on the continuous mass is less
+than one. By the mean ergodic theorem there must be an ergodic
+component with nonzero vector mean. The components are Gibbs as
+explained in Section~\ref{sec:stationary}. Rotating and applying
+Lemma~\ref{lem:pressure} proves finiteness of $\beta_c$.
+
+At $\beta<\beta_c$ the same reasoning excludes the atom. For
+$\beta=\beta_c$ take a local subsequential limit of such infinite
+states as $\beta$ increases to $\beta_c$. The integrable upper bound
+persists on the entire torus of momenta, so this procedure does not
+introduce a zero atom. Approximation on increasing finite sets
+realizes the limit along a diagonal sequence of finite tori.
+\end{proof}
+\section{Ordering the amplitude fields}\label{sec:sorting}
+
+Write $r_x=|u\cdot S_x|$ for the amplitude along a unit vector $u$, and
+$q_x=(1-r_x^2)^{1/2}$. Let $\rho$ be the law of $r_x$ under uniform
+probability on the sphere. It is atomless and has full support on $[0,1]$.
+Here $\beta>0$, $n=2,3$ and $d\ge 3$.
+
+\begin{proposition}[Amplitude order]\label{prop:sorting}
+Take any two translation-invariant ergodic Gibbs measures at the same
+$\beta$, with possibly different choices of the axis $u$.
+Their amplitude laws admit a stationary coupling in which one field is
+everywhere at most the other, with a deterministic choice of order.
+The order agrees with the order of their one-site second moments.
+Equal second moments imply equality of the entire amplitude laws.
+\end{proposition}
+
+We first give an entropy inequality for a specific coupling. This is
+related to the transport proof of the four functions theorem by Gozlan,
+Roberto, Samson and Tetali~\cite[Section 1]{GRST}.
+For probability laws $P,Q$ write $D(P\Vert Q)$ for relative entropy.
+
+\begin{lemma}[Sorting]\label{lem:quantiles}
+Let $P,Q$ be laws on $[0,1]^m$ whose densities relative to $\rho^m$ are
+bounded above and bounded away from zero. There is a coupling $(R,T)$
+such that the laws $P_-,P_+$ of $R\wedge T,R\vee T$ satisfy
+\[
+ D(P_-\Vert\rho^m)+D(P_+\Vert\rho^m)
+ \le D(P\Vert\rho^m)+D(Q\Vert\rho^m).
+\]
+\end{lemma}
+
+\begin{proof}
+Transform each coordinate by the distribution function of $\rho$, which
+preserves the order and relative entropies. The reference is now uniform.
+Choose an order of the $m$ sites. Before step $j$ let
+$\mathcal H_j=\sigma(R_{<j},T_{<j})$. Let $F,G$ be the conditional
+distribution functions for $P$ given $R_{<j}$ and $Q$ given $T_{<j}$.
+Take $R_j=F^{-1}(U_j)$ and $T_j=G^{-1}(U_j)$ using one fresh
+uniform $U_j$ independent of $\mathcal H_j$. This preserves both
+marginals by induction. No ordering of the histories is assumed.
+Given $\mathcal H_j$, at each level $s$ the two lower events are
+$\{U_j\le F(s)\}$ and $\{U_j\le G(s)\}$. Their union gives the
+distribution function $\max(F,G)$ of $L_j=R_j\wedge T_j$, and
+their intersection gives $\min(F,G)$ for $V_j=R_j\vee T_j$.
+
+Write $f,g,h_-,h_+$ for the four conditional densities in
+this order. All are bounded above and away from zero for fixed
+$m$, since conditional densities of the two original laws are
+ratios of marginal densities and the derivatives of the maximum
+and minimum permute $f,g$ almost everywhere. Indeed $F-G$ has
+derivative zero at every differentiability point of its zero set
+that is an accumulation point of that set. For
+$\Phi(t)=t\log t$ this gives
+\[
+       \int_0^1(\Phi(h_-)+\Phi(h_+))\,ds
+       =\int_0^1(\Phi(f)+\Phi(g))\,ds .
+\]
+The density of $L_j$ given $L_{<j}$ is
+$\bar h_-=\mathbb E[h_-\mid L_{<j}]$, obtained by integrating
+over the conditional law of the two histories. Testing on
+intervals and using Fubini proves this density identity. Likewise
+$\bar h_+=\mathbb E[h_+\mid V_{<j}]$. Jensen's inequality applied
+separately to these two averages gives
+\[
+ \mathbb E\int_0^1(\Phi(\bar h_-)+\Phi(\bar h_+))\,ds
+ \le\mathbb E\int_0^1(\Phi(f)+\Phi(g))\,ds .
+\]
+Summing over $j$ gives the four relative entropies in the claim
+by the chain rule for the product reference. The joint coupling
+itself need not have a density.
+\end{proof}
+
+Let $\Lambda$ be a finite cube and $E_\Lambda$ its internal nearest-neighbor
+edges. The free spin law projects to the density proportional to
+$\exp H_\Lambda(r)$ relative to $\rho^\Lambda$, where
+\[
+ H_\Lambda(r)=\log Z_1((\beta r_i r_j)_{ij\in E_\Lambda})
+             +\log Z_{n-1}((\beta q_i q_j)_{ij\in E_\Lambda}).
+\]
+Here $Z_k$ is the free partition function with unit spins in $\mathbb R^k$
+and normalized single-site measures, including fair signs for $k=1$.
+This follows by resolving the spin into an independent sign and
+perpendicular direction conditional on its amplitude, under the reference
+law. The non-strict comparison is the amplitude argument of Campbell and
+Chayes~\cite[Lemma 2]{CC} in three components. We include it to quantify strictness.
+
+\begin{lemma}[Strict interaction]\label{lem:strict-amplitude}
+In the open cube all mixed derivatives
+$\partial_i\partial_j H_\Lambda$, $i\ne j$, are nonnegative.
+For every $z\in\mathbb Z^d\setminus\{0\}$ there is a finite set $C_z$
+containing $0,z$ such that whenever $i+C_z\subseteq\Lambda$ and
+$r_x\ge a>0$ on $i+C_z$,
+\[
+ \partial_i\partial_{i+z} H_\Lambda(r)\ge c(z,a,\beta,d)>0 .
+\]
+The constant is independent of the other amplitudes and of the cube.
+\end{lemma}
+
+\begin{proof}
+For either term with couplings $J$ and edge dot products $B_e$ the
+derivative is
+\[
+ \sum_e \langle B_e\rangle\,\partial_i\partial_j J_e+
+ \sum_{e,f} \operatorname{Cov}(B_e,B_f)
+                       (\partial_i J_e)(\partial_j J_f).
+\]
+Mixed derivatives of the couplings are nonnegative and the first
+derivatives have a common sign in each term. Mean edge energies are
+nonnegative by expansion of the exponential in spin coordinates and
+reflection symmetry. For planar spins, use independent replicas with
+angles $\theta=\phi+\psi$, $\theta'=\phi-\psi$. Independent uniform
+$\phi,\psi$ give independent uniform $\theta,\theta'$ by Haar invariance.
+Writing $\phi_e,\psi_e$ for angle differences, the doubled weight is
+$\exp(2\sum_e J_e\cos\phi_e\cos\psi_e)$. An edge difference is
+$-2\sin\phi_e\sin\psi_e$. In the two-replica formula for the covariance
+as half the expectation of two such differences multiplied together,
+the exponential series gives a sum of squares with nonnegative coefficients.
+
+For signs $\sigma,\sigma'$ put $b_x=\sigma_x\sigma'_x$.
+Given $b$, the first replica has couplings $2J_e$ within each sign class
+of $b$ and zero across classes. The difference of the replica edge
+products is $2\sigma_x\sigma_y$ if $b_x\ne b_y$ and zero otherwise.
+Thus the covariance is nonnegative by the same monomial expansion for
+signs. For a strict bound choose a finite simple lattice cycle through
+$0,z$ and take its vertices as $C_z$. For example, if at least two
+coordinates of $z$ are nonzero, the paths changing the nonzero coordinates
+successively in opposite orders are internally disjoint. For one nonzero
+coordinate use a rectangle. On its translate choose distinct cycle edges
+$e,f$ incident respectively to $i,i+z$. Prescribe $b$ to have opposite
+constant signs on the two arcs left by deleting $e,f$. This event has
+probability at least $4^{-|C_z|}\exp(-8d\beta|C_z|)$.
+Indeed prescribe one compatible pair of sign configurations
+on the cycle, conditioning on both replicas elsewhere.
+At most $2d|C_z|$ edges meet the cycle and their joint energy
+oscillation per edge is at most $4\beta$. This bound also
+holds when the cycle touches the boundary of the cube.
+For every full
+overlap field $b$ extending this prescription, the conditional four-spin
+expectation factors into two same-class endpoint correlations.
+Each is at least the product of $\tanh(2J_g)$ on the corresponding arc,
+including the empty product for a single vertex. Indeed the nonnegative
+covariance just proved allows all other couplings to be removed, and
+the sign increments on a path then factor. Thus for the first partition
+function the covariance is bounded below by a positive constant times
+$\tanh(2\beta a^2)^{|C_z|-2}$. The two derivatives of the corresponding
+couplings are at least $\beta a$ each. This gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sorting}]
+Let $P,Q$ now denote the two amplitude laws restricted to $\Lambda$, and
+$F_\Lambda$ the free amplitude law. The Gibbs property bounds each of
+$dP/dF_\Lambda,dQ/dF_\Lambda$ between
+$\exp(\pm 2\beta|\partial_E\Lambda|)$, with $\partial_E\Lambda$ the
+edges leaving the cube. Indeed these bounds hold before projection for
+each fixed exterior, by bounding the crossing energy and the corresponding
+normalizer. Use Lemma~\ref{lem:quantiles} for these restrictions.
+For a reference $B$ write $U_B$ for the sum of the two
+relative entropies of $P,Q$ and $S_B$ for that of $P_-,P_+$.
+Put $B_0=\rho^\Lambda$ and $Z=\int e^{H_\Lambda}\,dB_0$.
+For any of these four laws $A$,
+\[
+ D(A\Vert F_\Lambda)=D(A\Vert B_0)-A(H_\Lambda)+\log Z .
+\]
+Consequently the expected increase of $H_\Lambda$ summed
+over the two samples is
+\[
+   (S_{B_0}-U_{B_0})+(U_{F_\Lambda}-S_{F_\Lambda})
+      \le U_{F_\Lambda},
+\]
+since the first parenthesis is nonpositive by the sorting lemma
+and $S_{F_\Lambda}\ge0$. The two copies of $\log Z$ cancel.
+In full this gives
+\begin{multline*}
+ \mathbb E\!\left[H_\Lambda(R\vee T)+H_\Lambda(R\wedge T)
+                           -H_\Lambda(R)-H_\Lambda(T)\right]\\
+ \le D(P\Vert F_\Lambda)+D(Q\Vert F_\Lambda)
+ \le 4\beta|\partial_E\Lambda|.
+\end{multline*}
+Set $L=R\wedge T$, $A=(R-T)_+$, $B=(T-R)_+$ coordinatewise.
+The expression inside the expectation equals
+\[
+ \int_0^1\!\!\int_0^1\sum_{i\ne j}
+ A_i B_j\,\partial_i\partial_j H_\Lambda(L+sA+tB)\,ds\,dt .
+\]
+All sampled coordinates lie in $(0,1)$ almost surely and $A_iB_i=0$.
+Thus every summand is nonnegative. For fixed $z\ne0$ and $a>0$,
+Lemma~\ref{lem:strict-amplitude} bounds
+\[
+ \sum_{i:\ i+C_z\subseteq\Lambda}
+ \mathbb E\!\left[A_i B_{i+z}\,
+             {\bf1}_{\{\min_{x\in i+C_z} L_x>a\}}\right]
+ \le \frac{4\beta|\partial_E\Lambda|}{c(z,a,\beta,d)} .
+\]
+
+Extend each coupling using the two conditional laws of the exterior
+independently given the samples inside. Average the joint law over
+translations taking a site of $\Lambda$ to the origin. Along growing cubes
+take a weak subsequential limit by compactness. This is stationary and
+retains both marginals. For each fixed $z$ only a vanishing fraction
+of translates lose the specified cycle. The displayed estimate divided
+by the cube volume and lower semicontinuity therefore give zero expectation
+of $A_0B_z$ on $\{\min_{x\in C_z} L_x>a\}$ in the limit.
+Taking $a$ down to zero and using positivity of all amplitudes almost
+surely, we get $A_0 B_z=0$ almost surely. By stationarity and countability
+there are no opposite strict inequalities anywhere.
+Consequently either $R\le T$ everywhere or $R\ge T$ everywhere on
+each sample. Conditioning on an invariant order event of positive
+probability preserves the two marginals by their ergodicity. This gives
+a coupling in a deterministic order. The assertion about second moments
+follows by integrating the ordered squares at each site.
+\end{proof}
+\section{The embedded Ising models}\label{sec:signs}
+
+Fix a unit vector $u$ in $\mathbb R^n$ and write
+$r_x=|S_x\cdot u|$ and $\sigma_x=\operatorname{sign}(S_x\cdot u)$.
+At finite inverse temperature, the one-site conditional density with
+respect to surface measure is bounded above and below by strictly
+positive constants. In particular $0<r_x<1$ simultaneously at all sites
+almost surely. Given $r$, the sign specification is ferromagnetic Ising
+with zero field and couplings
+\[
+                 J_{xy}(r)=\beta r_xr_y\qquad(x\sim y).
+\]
+Indeed, reflecting the spin at a site across $u^\perp$ preserves its
+prior law. Conditional on the amplitudes, the transverse directions and
+the signs outside a finite set, the only terms depending on its signs
+are $J_{xy}(r)\sigma_x\sigma_y$ on edges meeting the set. Integrating
+out the transverse directions leaves the same conditional distribution.
+This works for every Gibbs state, by disintegration and countability of
+the finite sets. On a finite torus the signs given $r$ have exactly the
+periodic Ising law.
+
+For a fixed environment $r$ let $g_r^0(x,y),g_r^+(x,y)$ denote the
+infinite-volume free and plus Ising two-point functions and $m_r^+(x)$
+the plus one-point function, all at $\beta$. These are measurable
+covariant functions of $r$. The free even correlations increase along
+exhaustions by the Griffiths inequalities. Indeed the overlap calculation in
+Lemma~\ref{lem:strict-amplitude} also gives nonnegative covariance
+of any spin monomial with an edge product. The difference of
+the two replicas of the monomial is either zero or twice
+the first monomial at fixed overlap. This applies with a ghost
+vertex as well, adjoining it to each odd monomial in positive
+fields. The plus measures converge
+by stochastic monotonicity in volume. Both limits are independent of
+the exhaustion.
+
+\begin{proposition}\label{prop:signs}
+Let $\mu$ be a stationary local limit of periodic zero-field spin
+measures on tori of diverging side, with inverse temperatures
+converging to $\beta\in(0,\infty)$. Suppose, for boxes
+$B_L=[-L,L]^d\cap\mathbb Z^d$, that
+\[
+      \lim_{L\to\infty}\mu\left(
+       \left|\frac{1}{|B_L|}\sum_{x\in B_L} S_x\right|^2\right)=0 .
+\]
+Then for its amplitude law $\nu$ along $u$,
+$m_r^+(x)=0$ for all $x$, for $\nu$-almost every $r$.
+Consequently the sign specification has a unique Gibbs measure
+there. If a Gibbs state at $\beta$ has amplitude law along a unit
+vector $v$ coupled coordinatewise below a law supported on these
+zero-magnetization environments, then its mean spin along $v$
+vanishes at every site.
+\end{proposition}
+
+\begin{proof}
+We adapt the double-current argument of Aizenman, Duminil-Copin and
+Sidoravicius~\cite[Sections 2--3]{ADS}. A fixed realization of the
+couplings need not be translation invariant. We use stationarity only
+after averaging the current law over the amplitudes.
+
+For a fixed finite box containing $x,y$, restrict the conditional
+Ising model on the torus to that box by deleting all other edges.
+Its two-point function can only decrease. Multiply by $r_xr_y$ and
+average. The restricted correlation is continuous in the finitely
+many amplitudes and in the inverse temperature. Passing first to the
+local limit and then increasing the box gives
+\begin{equation}\label{eq:sign-free}
+     \int r_xr_y\,g_r^0(x,y)\,d\nu(r)
+        \le \mu\big((S_x\cdot u)(S_y\cdot u)\big).
+\end{equation}
+In particular the sum of the left side over $x,y\in B_L$, divided by
+$|B_L|^2$, tends to zero. There is no assertion here that conditioning
+the limiting spins on $r$ gives the free state.
+
+\paragraph{Two finite-volume comparisons.}
+Fix $r$ with all couplings positive and a finite box $\Lambda$.
+The free graph consists of its internal edges. For the plus graph add
+a ghost vertex and join each boundary site to it with coupling the sum
+of the couplings to its outside neighbors. A current $n$ has edge
+weights in $\{0,1,\ldots\}$, weight $\prod_e J_e^{n_e}/n_e!$ and source
+set the vertices of odd degree, counting multiplicities. Write
+$Z^b_A$ for the sum of weights with sources $A$ on graph $b=0,+$.
+Expanding the Boltzmann factors gives
+$g^b_{\Lambda,r}(x,y)=Z^b_{\{x,y\}}/Z^b_\varnothing$ for $x\ne y$.
+Fixing the ghost spin to plus gives the same even correlations as
+summing over it.
+
+Use two independent sourceless currents, one on each graph. Let
+$\mathbb P_{\Lambda,r}$ denote the law of the internal edges occupied
+by their sum. Switching along internal paths gives
+\begin{align}
+ \mathbb P_{\Lambda,r}(x\leftrightarrow y)
+ &= g^0_{\Lambda,r}(x,y)g^+_{\Lambda,r}(x,y)
+ \le g^0_{\Lambda,r}(x,y),\label{eq:sign-switch}\\
+ g^+_{\Lambda,r}(x,y)-g^0_{\Lambda,r}(x,y)
+ &=\frac{\displaystyle
+     \sum_{\partial n_1=\varnothing,\,\partial n_2=\{x,y\}}
+          w(n_1)w(n_2)\,\mathbf 1_{\{x\not\leftrightarrow y\}}}
+       {Z^0_\varnothing Z^+_\varnothing} .\label{eq:sign-difference}
+\end{align}
+In the numerator $n_1$ is free and $n_2$ is plus. All connection
+events omit the ghost. For clarity, at fixed total current label the
+parallel copies of each edge. Its binomial factors count the choices
+of color for each copy. On the connection event interchange colors
+along an internal path selected from the uncolored copies. This
+toggles the sources at $x,y$ in both currents. Whenever the free
+current has these two sources the connection is automatic, giving
+both identities.
+
+In \eqref{eq:sign-difference}, $x$ must connect to the internal
+boundary of $\Lambda$ because the plus current connects its two sources
+through the ghost. Fix a simple path from $x$ to $y$ independent of
+$\Lambda$ and take $\Lambda$ large enough to contain it. On its edges
+change the plus multiplicities by $0\mapsto1$, $1\mapsto2$ and
+$j\mapsto j-1$ for $j\ge2$. This removes the sources and retains all
+occupied edges. Each edge has at most two preimages and its weight
+ratio is at least $\min(J_e/2,2/J_e)>0$. Hence for some finite
+$C(r,x,y)$ independent of $\Lambda$,
+\begin{equation}\label{eq:sign-path}
+ 0\le g^+_{\Lambda,r}(x,y)-g^0_{\Lambda,r}(x,y)
+ \le C(r,x,y)\mathbb P_{\Lambda,r}
+       (x\leftrightarrow\partial_{\rm in}\Lambda).
+\end{equation}
+We will use this estimate at fixed $r$ and never integrate its constant.
+
+\paragraph{The stationary union.}
+For fixed $r$ the occupied-edge law has a limit $\mathbb P_r$.
+Indeed, for a finite set of internal edges $F$ the probability that
+all are vacant equals
+\[
+   \prod_{b=0,+}
+    \left\langle \exp\left(-\sum_{e=ij\in F}J_e\sigma_i\sigma_j\right)
+    \right\rangle^b_{\Lambda,r},
+\]
+by setting their couplings to zero in both partition functions.
+These probabilities converge and determine all cylinder probabilities
+by inclusion-exclusion. Thus $\mathbb P_r$ is covariant and the law
+$\int\mathbb P_r\,d\nu(r)$ is stationary. First testing connections
+inside fixed boxes in \eqref{eq:sign-switch}, then increasing them,
+gives $\mathbb P_r(x\leftrightarrow y)\le g^0_r(x,y)$.
+
+Opening any fixed finite set $F$ of internal edges sends
+$\mathbb P_r$ to a law absolutely continuous with respect to
+$\mathbb P_r$. In finite volume add two units to the plus current on
+each edge of $F$ vacant in the union. The weight ratio is at least
+$\prod_{e\in F}\min(1,J_e^2/2)$ and the multiplicity at most $2^{|F|}$.
+The domination passes first to cylinder events and then to all events.
+Write $\overline{\mathbb P}=\int\mathbb P_r\,d\nu(r)$ and
+let $O_F$ open all edges in $F$. If $\overline{\mathbb P}(N)=0$,
+then $\mathbb P_r(N)=0$ for almost every $r$. For each such $r$,
+$\mathbb P_r(O_F^{-1}N)=0$, and integrating gives
+$\overline{\mathbb P}(O_F^{-1}N)=0$.
+
+We prove uniqueness of the infinite cluster for the stationary
+law $\overline{\mathbb P}$ itself. It need not be ergodic.
+Fix a translation-invariant event $A$ of the edge configuration.
+Choose cylinder functions $0\le f_j\le1$ with
+$\overline{\mathbb E}|f_j-\mathbf1_A|\le 2^{-j}$. The average
+$a_j$ of the translates of $f_j$ over any cube has the same
+error bound by the triangle inequality and stationarity.
+Take the cube so large that at most a fraction $1/j$ of
+these translates have supports intersecting $B_j$. Then
+$a_j\to\mathbf1_A$ almost surely by summability, while
+$\limsup_j a_j$ is unchanged by every finite modification.
+Absolute continuity gives the same convergence to $\mathbf1_A$
+at $O_F\omega$ for almost every $\omega$. Thus
+$\mathbf1_A(O_F\omega)=\mathbf1_A(\omega)$ almost surely.
+
+Apply this to the event of exactly $k$ infinite clusters
+for each finite $k\ge2$. If it has positive probability,
+some fixed box meets two of those clusters with positive
+probability on the event. Opening its internal edges merges
+them and creates no new infinite cluster, since finitely
+many finite clusters have finite union. This contradicts
+preservation of the event.
+
+If infinitely many clusters occurred with positive probability,
+opening a fixed box meeting three of them would give a positive
+probability of an internally connected box whose deletion leaves at
+least three infinite components of its cluster. Tile by disjoint
+translates of such a box. Inside $B_L$ contract each such successful
+box strictly in the interior to one vertex. In each occupied
+component take a spanning tree and retain its minimal subtree joining
+the sites on the internal boundary of $B_L$. A component missing the
+boundary can be discarded. Each contracted vertex has degree at
+least three in the retained tree. Its deletion separates three paths
+to the boundary, and contracting
+other internally connected boxes cannot join them. Thus the number
+of successful boxes is at most $|\partial_{\rm in} B_L|$ by the tree
+degree sum. Its expectation by stationarity would grow proportionally
+to $|B_L|$, a contradiction.
+
+\paragraph{Elimination of order.}
+Write $\mathbb E$ for joint expectation over the environment and
+its occupied edges, and $I_x$ for the indicator that $x$ lies in an
+infinite cluster. By uniqueness, stationarity and Jensen's inequality,
+\begin{align*}
+   \big(\mathbb E[r_0 I_0]\big)^2
+   &\le \mathbb E\left[\left(|B_L|^{-1}
+          \sum_{x\in B_L}r_x I_x\right)^2\right]\\
+   &\le |B_L|^{-2}\sum_{x,y\in B_L}\int r_xr_y\,g_r^0(x,y)\,d\nu(r).
+\end{align*}
+By \eqref{eq:sign-free} this tends to zero. Since $r_0>0$ almost surely,
+$\int\mathbb P_r(I_0=1)\,d\nu=0$. By stationarity and
+countability there is one set of full $\nu$ measure on which
+$\mathbb P_r(I_x=1)=0$ for every $x$.
+
+Fix such an $r$ and distinct $x,y$. For every fixed $l$ and
+all sufficiently large $\Lambda$, the event on the right of
+\eqref{eq:sign-path} requires an internal connection from $x$
+to the inner boundary of $x+B_l$. This last test is a cylinder.
+Passing to the limit in $\Lambda$ at fixed $l$ gives
+\[
+ 0\le g^+_r(x,y)-g^0_r(x,y)
+ \le C(r,x,y)\mathbb P_r(x\leftrightarrow
+                            \partial_{\rm in}(x+B_l)).
+\]
+Now let $l$ grow. The probability decreases to zero and
+the constant is fixed and finite. Thus the correlations agree
+pointwise on the stated full-measure set. No estimate of the
+integral of $C(r,x,y)$ is needed.
+By positive association in the plus
+state, $m_r^+(x)m_r^+(y)\le g_r^+(x,y)$. Applying the same square
+average to $r_x m_r^+(x)$ gives $\int r_0m_r^+(0)\,d\nu=0$.
+Nonnegativity and stationarity give the conclusion at every site.
+
+The plus and minus states then agree by ordered coupling and equality
+of their one-site means. Every Gibbs state lies between them. Moreover
+the plus magnetization is increasing in all couplings by the
+finite-volume Griffiths inequalities with plus boundary and passage
+to the limit. The zero-magnetization property therefore passes to
+every coordinatewise smaller environment. Disintegrating the second
+spin state as at the beginning of this section proves the last claim.
+\end{proof}
+\section{Uniqueness among stationary states}\label{sec:stationary}
+
+\begin{theorem}\label{thm:stationary}
+Suppose the periodic limit in Proposition~\ref{prop:signs} exists
+along some sequence with the stated vanishing second moment of the
+block average. Then at $\beta$ there is exactly one
+translation-invariant Gibbs state. It is invariant under $O(n)$.
+\end{theorem}
+
+\begin{proof}
+The limit $\mu$ is a Gibbs state by continuity of the finite-range
+specification and is invariant under $O(n)$. The configuration space is a compact
+metric product with a countable determining class of cylinders.
+Use the measurable ergodic decomposition for the countable
+translation action, that is, the regular conditional law given
+the invariant sigma field modulo null sets. Almost every component of any
+stationary Gibbs state is again Gibbs. Indeed every invariant event agrees
+almost surely with an event measurable outside any fixed finite box,
+by approximation by translates of cylinder functions. Thus one may
+condition the Gibbs identities on the invariant sigma field, using
+countably many cylinder tests from a determining class.
+
+\paragraph{Transferring the sign conclusion.}
+Fix one axis $u$ for $\mu$. The expectation of $(S_0\cdot u)^2$ is
+$1/n$. Hence a positive measure of its ergodic components have
+expectation at least $1/n$. Almost all components give full measure
+to the amplitude environments with vanishing plus magnetization
+along this axis, by Proposition~\ref{prop:signs}. Choose a component
+with both properties.
+
+Let $\eta$ be any ergodic stationary Gibbs state and put
+$M=\eta(S_0 S_0^{\mathsf T})$. For each unit vector $v$ with
+$v^{\mathsf T}Mv\le1/n$, Proposition~\ref{prop:sorting} couples
+the amplitudes of $\eta$ along $v$ below those of the chosen
+component along $u$. The sign specification for $\eta$ along $v$
+therefore has a unique Gibbs measure for almost every amplitude
+field. Even conditional on all the transverse spins, the signs obey
+this specification. Its unique measure is invariant under global
+sign reversal. This proves invariance of $\eta$ under reflection in
+$v^\perp$.
+
+If $M\ne I/n$, its trace one gives a nonempty open set of such
+directions. Take a normal $v$ in that set and any unit vector $w$
+orthogonal to it. Products of the reflections with normals $v$ and
+$v\cos t+w\sin t$ give all sufficiently small rotations in their
+plane. By iteration they give every angle. These rotations send
+$v$ to every unit vector, which by invariance forces $M=I/n$,
+a contradiction. Thus all directions qualify. In particular $\eta$
+is invariant under every reflection, and every fixed coordinate
+has almost surely a unique conditional sign measure. By
+Proposition~\ref{prop:sorting} any two ergodic stationary states
+have identical laws of the first absolute coordinate field.
+
+\paragraph{Joint absolute coordinates.}
+For $n=2$ the first absolute coordinate determines the second.
+For $n=3$ write
+\[
+ r_x=|S_x^1|,\qquad q_x=\sqrt{1-r_x^2},\qquad t_x=|S_x^2|/q_x .
+\]
+We compare two ergodic stationary states with their common $r$ law.
+It suffices to couple the restrictions to each finite cube $\Lambda$
+with identical $r$ there. Conditional on $r$ in the cube, the free
+law of $t$ has the form in Section~\ref{sec:sorting} for two-component
+spins, with coupling $\beta q_iq_j$ on edge $ij$. Indeed the first
+coordinate signs integrate out with a factor independent of $t$,
+and the remaining directions have uniform circle prior. Denote this
+conditional law by $F_{\Lambda,r}$. Each state's conditional law
+of $t$ given $r$ in $\Lambda$ has density relative to $F_{\Lambda,r}$
+between $\exp(-4\beta|\partial_E\Lambda|)$ and
+$\exp(4\beta|\partial_E\Lambda|)$. To see this, divide its joint
+$(r,t)$ density relative to the free law by its marginal density
+ratio for $r$, both bounded as in Proposition~\ref{prop:sorting}.
+
+Apply Lemma~\ref{lem:quantiles} conditionally, using the common
+circle amplitude prior. The coupling is measurable in $r$ by the
+conditional distribution functions and their generalized inverses.
+Call the two samples $T,T'$, let $A=(T-T')_+$ and $B=(T'-T)_+$.
+On a cycle $i+C_z$ where $q_x,T_x,T'_x>a>0$ at every vertex, the
+strict derivative estimate of Lemma~\ref{lem:strict-amplitude}
+is uniform in the environment. The sign couplings along the cycle
+are at least $\beta a^4$, their relevant first derivatives at
+least $\beta a^3$, and all edge couplings at most $\beta$. Outside
+the cycle the mixed derivatives remain nonnegative. At each fixed $r$ the proof of
+Proposition~\ref{prop:sorting} applies with product circle
+amplitude prior and reference $F_{\Lambda,r}$. The two log
+normalizers cancel before integration. The two original
+conditional entropies sum to at most $8\beta|\partial_E\Lambda|$.
+Integration in $r$ now gives
+\[
+ \sum_{i:\ i+C_z\subseteq\Lambda}
+   \mathbb E\!\left[A_i B_{i+z}
+   {\bf1}_{\{\min_{x\in i+C_z}\min(q_x,T_x,T'_x)>a\}}\right]
+       \le C(z,a,\beta,d)|\partial_E\Lambda|.
+\]
+Extend the joint restrictions by conditional sampling outside,
+average over translations and take a subsequential limit in the
+compact product of the $(r,t)$ coordinates in both copies. The
+two $r$ fields agree everywhere in the limit. The displayed
+bound excludes opposite strict inequalities as before, since all
+three quantities inside the minimum are positive almost surely.
+Ergodicity again gives a coupling with deterministic order on
+$T,T'$. Since both expectations of $q_0^2 T_0^2$ and
+$q_0^2 (T'_0)^2$ are $1/3$ and $q_0>0$ almost surely, equality holds
+at the origin and hence everywhere. This proves equality in law of
+all absolute coordinates jointly.
+
+\paragraph{Reconstructing the spins.}
+Given all absolute coordinates and the signs of the other
+coordinates, the signs of coordinate $j$ have the unique Ising
+law determined by $|S^j|$. In particular this kernel does not
+depend on the other signs. Successive conditioning therefore gives
+the product of these kernels given the absolute coordinates.
+The joint spin laws coincide. Ergodic decomposition proves the
+assertion for all stationary Gibbs states.
+\end{proof}
+
+\section{Conclusion of the continuity argument}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $0<\beta\le\beta_c$, Lemma~\ref{lem:frombelow} supplies the
+hypotheses of Theorem~\ref{thm:stationary}. This proves uniqueness
+among stationary Gibbs states. Their common law has zero vector mean.
+By Lemma~\ref{lem:pressure}, $m(\beta)=0$ throughout that interval,
+and upper semicontinuity and nonnegativity give the claimed continuity.
+The spectral density in Lemma~\ref{lem:frombelow} is integrable,
+so the Riemann--Lebesgue lemma gives the pointwise decay. At
+$\beta=0$ the product measure gives all the conclusions directly.
+\end{proof}
+
+\section{Nonconstant boundary data}\label{sec:caps}
+
+We give a spatially uniform consequence in a class of boundary
+conditions. The restriction in the three-component case concerns
+the whole boundary, however far away it is.
+
+\begin{theorem}\label{thm:caps}
+Let $0<\beta\le\beta_c$ and exhaust $\mathbb Z^d$ by cubes.
+For $n=2$ suppose the exterior vectors coupled to each cube lie
+in a closed semicircle. For $n=3$ suppose they lie in the intersection
+of two closed hemispheres with unit normals $u_1,u_2$ satisfying
+$|u_1\cdot u_2|\le 1-\delta$ for some fixed $\delta>0$.
+The normals may depend on the cube. Then the spin laws converge
+locally to $\mu_\beta$ uniformly over these choices. This includes
+every fixed cap of angular radius strictly smaller than $\pi/2$.
+\end{theorem}
+
+\paragraph{Aligned limits.}
+We use the following elementary comparisons. With all exterior spins
+equal to $v$, the law of $a_i=|v\cdot S_i|$ decreases stochastically
+as the domain grows. Indeed, start with free spins in the larger domain,
+add positive fields along $v$ on the outer boundary sites controlling
+its exterior condition, then send additional such fields to infinity
+on the sites just outside the smaller domain. The statement also
+holds if either layer of pinned sites meets the existing exterior,
+by keeping all already pinned spins fixed. Increasing the fields
+increases the amplitude law because the derivative of the log density in
+a field at $i$ is $a_i$ times the conditional sign mean, increasing
+in all amplitudes by Ising correlation inequalities with positive
+fields. These inequalities follow by representing the field by bonds
+to a common ghost. The density is log-supermodular by the calculation
+of Lemma~\ref{lem:strict-amplitude}, including the ghost. Thus the
+claim follows from the FKG inequality. To recall why positive
+log-supermodular densities here imply association, condition on
+one coordinate. The remaining law is associated by induction,
+and raising the conditioned coordinate multiplies its density
+by an increasing function up to normalization. Conditional
+expectations of increasing tests are therefore increasing.
+Use total covariance and the one-variable inequality. The
+same argument applies to the finite sign laws with arbitrary
+fields. This comparison applies also
+to inhomogeneous nonnegative couplings.
+
+For constant couplings the limiting amplitude law is stationary
+by exhaustion. To see that it is the projection of $\mu_\beta$,
+approximate the limit on each fixed finite set by the aligned law in
+growing cubes averaged over translations to interior sites.
+Except for a vanishing fraction of sites, its increasing continuous
+local tests lie between the limit and the aligned expectation in
+any fixed smaller centered cube. The averaged spin laws have stationary
+Gibbs subsequential limits, hence converge to $\mu_\beta$.
+Increasing monomials determine the amplitude law. The sign
+specification for this limiting amplitude has zero plus mean by
+Proposition~\ref{prop:signs}. In particular every subsequential
+aligned limit has the stationary law for the signed $v$ projection.
+We shall also need the other projections of the aligned limit.
+
+For plane spins with arbitrary prescribed boundary angles $\alpha$,
+each Fourier moment is bounded in modulus by its value with aligned
+zero boundary. Indeed use $\phi-\psi$ as the reference angles and
+$\phi+\psi$ as the given angles, taking both exterior fields of
+angles to be $\alpha/2$. For an oriented
+edge $e$, let $a_e(\phi)$ denote its angle increment, with
+exterior values $\alpha/2$, and similarly for $\psi$.
+On a crossing to an exterior site of angle $\alpha_j$ the
+two original increments are $(\phi_i-\alpha_j/2)\pm
+(\psi_i-\alpha_j/2)$. For lists $m=(m_e)$ of nonnegative integers put
+$C_m(\phi)=\prod_e\cos^{m_e}a_e(\phi)$. The two-copy weight is
+\[
+ \prod_e \exp(2J_e\cos a_e(\phi)\cos a_e(\psi))
+  =\sum_{m\ge0}\left(\prod_e\frac{(2J_e)^{m_e}}{m_e!}\right)
+                   C_m(\phi)C_m(\psi).
+\]
+The two
+interior integrations are independent uniform angle integrals
+before weighting, by the Haar argument of
+Lemma~\ref{lem:strict-amplitude}. For integer charges $k$ and
+real $t$ use
+\[
+ \cos(k\cdot(\phi-\psi))-\cos(k\cdot(\phi+\psi)+t)
+ =2\sin(k\cdot\phi+t/2)\sin(k\cdot\psi+t/2).
+\]
+After multiplying by the product of the two normalizers, the
+difference of the corresponding expectations is therefore a
+sum with the displayed coefficients of
+$2(\int C_m(\phi)\sin(k\cdot\phi+t/2)\,d\phi)^2$. Absolute
+convergence follows from the finite product of exponential
+series. Maximize the second expectation over $t$.
+
+For aligned zero boundary, differentiating the cosine moment
+in $J_f$ gives its covariance with the edge cosine. In the
+two-copy covariance formula the differences, taken
+in the order $\phi+\psi$ minus $\phi-\psi$, are
+$-2\sin(k\cdot\phi)\sin(k\cdot\psi)$ and
+$-2\sin a_f(\phi)\sin a_f(\psi)$, now with zero exterior on
+both sheets. This gives the same sum of squares with integrand
+$C_m(\phi)\sin(k\cdot\phi)\sin a_f(\phi)$ and a positive
+normalization. Thus the moments increase with the couplings.
+They are nonnegative by expanding the exponential
+in characters. They decrease under domain enlargement by conditioning.
+Free moments increase under enlargement by the covariance argument.
+Both limits for homogeneous couplings are stationary Gibbs states
+(the sine moments vanish), and hence coincide at $\beta\le\beta_c$
+for the two-component model. In particular every Gibbs state of
+that model is invariant under simultaneous rotations, since the reference
+moments of nonzero total charge vanish.
+
+For three-component spins with aligned boundary $v$, conditional on
+$a$ the transverse angles have a free planar law with bonds
+$\beta\sqrt{1-a_i^2}\sqrt{1-a_j^2}$. Its moments of integer charges
+are nonnegative, increasing in the bonds, and increasing in the
+domain. Consequently the expectation of the product of such a
+conditional cosine moment and any nonnegative decreasing continuous
+cylinder function of $a$ increases along the aligned exhaustion. These tests
+determine the joint limit of $a$ and the angles, by taking linear
+combinations of monomials in $1-a_i$ and using reflection for sines.
+This joint limit is stationary. Given $a$ and the angles, the sign law
+is the unique law above, so the full aligned limit is stationary and
+equals $\mu_\beta$. The angles are well defined in every limit by
+one-site absolute continuity.
+
+\paragraph{One hemisphere.}
+Fix $u$ and suppose the boundary has nonnegative $u$ component.
+Write $r_i=|u\cdot S_i|$, $q_i=\sqrt{1-r_i^2}$. For any unit
+$v\perp u$, the $q$ law is stochastically dominated by that with
+all boundary spins equal to $v$. To check this, compare the two
+densities in the $q$ variables after summing over signs and transverse
+directions. The sign factor relative to the reference is the ratio
+of an Ising partition function with nonnegative longitudinal fields
+to the same partition function without fields. It is increasing in
+$r$, hence decreasing in $q$. For the transverse factor, the log
+derivative in $q_i$ is a sum of internal bond expectations times
+$\beta q_j$ and exterior projections times $\beta$ times the
+exterior transverse lengths. Each term is bounded above by the
+corresponding aligned value. For planar directions use the Fourier
+comparison just proved, followed by increasing exterior lengths to
+one. For signs use the doubled-sign argument below. In a crossing
+term apply the one-spin bound with the absolute value of the
+total field at each site. This field is bounded by the sum of
+the individual absolute fields, which only increases on aligning
+all terminal signs and raising their lengths to one.
+Thus the density ratio is decreasing
+in $q$, and the reference $q$ law is positively associated by the
+two partition functions argument. Indeed the aligned exterior in
+the plane can be represented by one common ghost spin, whose angle
+may be integrated out by simultaneous rotation. This puts its
+couplings within the planar covariance calculation.
+For the sign comparison take copies $\sigma,\tau$ with
+fields $|h_i|,h_i$ respectively. Write
+$X_i=(\sigma_i+\tau_i)/2$, $Y_i=(\sigma_i-\tau_i)/2$.
+Exactly one of these is a sign and the other vanishes. Given
+which type is occupied at each site, the exponent becomes
+\[
+ 2\sum_{ij}J_{ij}(X_iX_j+Y_iY_j)
+ +\sum_i\big[(|h_i|+h_i) X_i+(|h_i|-h_i) Y_i\big].
+\]
+The reference signs on occupied sites are independent and fair.
+All interaction and field coefficients are nonnegative. For
+every set $B$ both $\prod_{i\in B}(X_i+Y_i)\pm
+\prod_{i\in B}(X_i-Y_i)$ have nonnegative coefficients
+after expansion. Integrating against the expanded weight leaves
+nonnegative expectations by parity. Hence
+$|\langle\tau_B\rangle_h|\le\langle\sigma_B\rangle_{|h|}$.
+This gives the required comparison for internal and terminal
+edges.
+
+To see the direction of the stochastic order explicitly, call
+the aligned transverse reference density $P(q)$ and the
+hemisphere density $Q(q)$, both normalized relative to the same
+product prior. The sign and transverse comparisons give
+$\partial_i\log(Q/P)\le0$ in the open cube. Both densities
+extend positively and continuously to its closure. For increasing
+bounded $f$, association gives
+$\mathbb E_Q f=\mathbb E_P[f\,Q/P]\le\mathbb E_P f$.
+The change back to $r$ reverses each coordinate.
+
+In particular any subsequential limit $\eta$ satisfies
+\begin{equation}\label{eq:caporder}
+ \mathcal L_\eta(|u\cdot S|)\ \ge_{\rm st}\
+ \mathcal L_{\mu_\beta}(|u\cdot S|).
+\end{equation}
+For $n=2$ rotation invariance gives equal second moments and hence
+equal amplitude laws. Both absolute coordinates are determined,
+and both sign kernels are unique. This proves the planar assertion
+after passing to a convergent subsequence of boundary normals and
+rotating them to their limiting normal.
+
+For $n=3$ a single closed hemisphere already implies invariance of
+every limit under rotations about its normal. To prove this, take
+orthonormal $v,w$ in $u^\perp$ and write
+$v\cdot S_j+i\,w\cdot S_j=q_j e^{i\theta_j}$.
+For any finite integer profile $k$ with $\sum_j k_j\ne0$, test
+\[
+       B\big((u\cdot S_j)_j\big)
+       \prod_{j:k_j\ne0} q_j^{|k_j|} e^{ik_j\theta_j}
+\]
+with $B$ a continuous cylinder function bounded by one in modulus.
+Condition on the signed longitudinal components. By planar Fourier
+comparison the absolute conditional mean is bounded by the product
+of the indicated powers of $q$ times the aligned transverse moment
+with exterior lengths one. This bound is nonnegative and increasing
+in $q$. By stochastic domination its mean is at most the expectation
+of the same test with $B=1$ in the full system with boundary $v$.
+This tends to zero by the aligned limit and rotation invariance of
+$\mu_\beta$. The tests extend continuously through $q_j=0$.
+By taking extra powers of $q_j^2$ into $B$, the conclusion covers
+every spin polynomial of nonzero rotational charge. Polynomials
+determine the finite-dimensional distributions.
+
+Pass to a subsequence on which both normals converge. The comparison
+applies to either limiting normal by infinitesimal global rotations
+aligning the corresponding normals before taking limits. Rotations
+about two nonparallel axes generate a dense subgroup of $SO(3)$.
+Indeed their infinitesimal generators and their bracket span the
+three-dimensional Lie algebra. Thus each absolute projection has
+second moment $1/3$ at every site. In \eqref{eq:caporder} the ordered
+fields are then identical in any ordered coupling. Rotating gives
+the reference law for every absolute coordinate field under $\eta$,
+with a unique sign kernel.
+
+\paragraph{Joint law in the three-component case.}
+We supply the extra step since equality of the individual field laws
+alone need not determine their joint law. Fix orthogonal coordinates,
+condition on $r=|S^1|$ and use the remaining plane with bonds
+$K_{ij}=\beta q_iq_j$, $q_i=\sqrt{1-r_i^2}$. Write $t_i=|S_i^2|/q_i$.
+For almost every common $r$, in both states the conditional law of $t$
+lies between the planar amplitude limits with exterior $t=0$ and $t=1$.
+
+Here are details of this sandwich. For either state the sign systems
+of the second and third coordinates given all amplitudes are independent
+and unique almost surely. Resampling one $t_i$ modifies only incident
+sign couplings. If the value changes from $s$ to $s'$, the ratio
+of the one-site conditional densities relative to the circle amplitude
+prior is the expectation of
+\[
+ \exp\left\{\sum_{j\sim i} K_{ij}
+ \left[(s'-s)t_j\sigma_i^2\sigma_j^2+
+ (\sqrt{1-(s')^2}-\sqrt{1-s^2})\sqrt{1-t_j^2}\sigma_i^3\sigma_j^3
+ \right]\right\}
+\]
+in the conditional sign law at $s$. Superscripts here index signs.
+This follows by the finite-site Gibbs identity, keeping all signs fixed
+before integrating. Finite changes of the bonds preserve uniqueness
+by the bounded positive change of density with the inverse change
+as its inverse. Thus this ratio is also the limit from free signs
+in growing boxes at the full fixed amplitudes. For $s'>s$ each
+finite-box ratio increases in the other amplitudes $t$ by
+log-supermodularity. Fix a cube $D$ containing $i$ and work in a larger
+free box containing its neighbors. Put $t=1$ outside $D$
+for an upper bound. This deletes all third-coordinate
+crossings. Add a positive field of strength $H$ at every
+second-coordinate sign outside $D$. The log partition ratio
+for the increase from $s$ to $s'$ has derivative in $H$
+equal to the sum of the outside sign means at $s'$ minus
+the corresponding sum at $s$. This is nonnegative, because
+the second-coordinate couplings only increase and the fields
+are nonnegative. Send $H$ to infinity. Spin factors outside
+$D$ then cancel from the ratio and leave the second signs
+pinned positive with crossing strengths using the actual
+$q_j$. For a lower bound put $t=0$ outside $D$. This deletes
+all second-coordinate crossings. Now add the fields to
+the third signs. The third-coordinate couplings decrease
+as $s$ increases, so the same derivative is nonpositive.
+The two extreme ratios after pinning are independent of
+the larger box and hence bound the infinite-volume ratio.
+These are the single-site likelihood ratio bounds for
+the two claimed planar boundary laws. Denote their single-site
+kernels by $L_i,U_i$ and the middle kernel by $P_i$, at fixed $r$
+and a fixed middle exterior. Here changing only $t_i$ compares
+conditional densities for almost every pair of prior values.
+Indeed the finite-site Gibbs identity gives a strictly positive
+density for $t_i$ given the rest, so disintegration and Fubini
+permit the preceding calculation for almost every starting
+value and almost every proposed value. Both bounding kernels are attractive
+by the same log-supermodularity calculation with a ghost.
+The likelihood ratios imply the one-site stochastic inequalities
+at equal data by the one-variable covariance inequality.
+Only the two bounding kernels need be increasing in the other
+coordinates. Thus
+for $\ell\le t\le h$ inside the cube,
+\[
+ L_i(\ell)\le_{\rm st} L_i(t)\le_{\rm st} P_i(t)
+       \le_{\rm st} U_i(t)\le_{\rm st} U_i(h).
+\]
+Start at the zero field of amplitudes, the conditional equilibrium
+field and the all-one field respectively, and update by common quantiles.
+The two outside chains converge by uniform positivity relative to
+the product prior in a full sweep. The middle kernels are needed
+only almost surely, since that chain starts in equilibrium.
+Increase the cube to obtain the limiting bounds.
+
+Finally let $b_D(q)$ be the second angular harmonic at a fixed site
+$i$ for the planar model in a cube $D$ with interior bonds $K$,
+exterior lengths one and boundary direction along coordinate two.
+It is nonnegative, increases in the interior $q$ and decreases as
+$D$ grows. It bounds the corresponding harmonic with actual exterior
+lengths $q_j$. By the hemisphere comparison, its expectation times
+$q_i^2$ in the common $q$ law is bounded by the expectation with
+full spins in $D$ pinned along coordinate two. To check this,
+start from the full aligned law in larger boxes with that boundary.
+In that exhaustion the $q$ density is the
+product of a free longitudinal sign partition function and an aligned
+transverse plane partition function. Pinning additional transverse
+spins of length one along coordinate two by taking fields to infinity
+increases this law in $q$, by the planar covariance inequalities.
+In detail, let $U_D$ be the upper planar amplitude law using actual
+lengths $q_j$ outside, let $\nu$ be the common $r$ law and let
+$A_D$ denote the full system with exterior along coordinate two.
+We have just proved
+\begin{align*}
+ 0 &\le\int q_i^2\big(2 U_D(t_i^2)-1\big)\,d\nu
+ \le\int q_i^2 b_D(q)\,d\nu\\
+ &\le A_D\big((S_i^2)^2-(S_i^3)^2\big)\longrightarrow0 .
+\end{align*}
+By bounded convergence and $q_i>0$ the upper limiting law has conditional second moment
+$1/2$ at each site for almost every $r$, and so does the lower by
+interchanging axes. Stochastic order forces equality. This identifies
+the joint amplitudes and the unique sign kernels reconstruct the spins.
+For uniformity, failure for a continuous cylinder test gives a
+sequence of counterexamples with a fixed discrepancy. Extract a
+convergent pair of normals and a subsequential local limit.
+The closed constraint $|u_1\cdot u_2|\le 1-\delta$ keeps the
+limiting axes nonparallel. Each rotation aligning one normal
+with its limit can be chosen to tend to the identity, so both
+arguments apply to the very same limit. The identification above
+contradicts the discrepancy. The one-normal case uses the same
+compactness argument.
+\section{A test for arbitrary Gibbs states}\label{sec:axes}
+
+Fix $0<\beta\le\beta_c$. For a Gibbs state $\eta$ call an axis $u$
+regular if for $\eta$-almost every configuration the zero-field
+Ising specification with couplings $\beta|u\cdot S_i||u\cdot S_j|$
+has a unique Gibbs state. Equivalently its plus magnetizations are
+zero. This is a property of the absolute projections, even when
+the spin law is not stationary.
+
+\begin{theorem}\label{thm:axes}
+For the XY model, one regular axis implies $\eta=\mu_\beta$.
+For the Heisenberg model, two nonparallel regular axes suffice.
+In both models $\mu_\beta$ is extremal among all Gibbs states.
+\end{theorem}
+
+\begin{proof}
+Take a regular axis $u$ and decompose the spin into
+$r_i\sigma_i u+q_i\omega_i$ where $q_i=\sqrt{1-r_i^2}$ and
+$\omega_i$ is a transverse unit spin. Given $q$, the signs are
+independent of the transverse field by uniqueness. The transverse
+conditional law is Gibbs with bonds $\beta q_i q_j$.
+We claim that on every finite cube $D$, the $q$ law is
+stochastically below the corresponding law with all exterior
+spins aligned along a transverse axis $v$.
+
+Consider the conditional density for $q_i$ given all other $q$,
+relative to its single-site prior. As in Section~\ref{sec:caps},
+its ratio at $s'>s$ is an expectation at $s$ of the exponential
+of the change in incident interactions. It factors between the
+two conditional systems.
+\begin{enumerate}
+\item The sign factor is bounded above by the sign partition ratio
+in $D$ with free boundary. Indeed, for the actual sign law take the
+limit of free signs in larger boxes at $s$, using uniqueness.
+For $i$ interior to $D$, the changed couplings all decrease,
+so their partition ratio only increases on deleting all bonds
+crossing out of $D$, by the sign covariance inequality. For
+$i$ on the boundary of $D$, first omit the change on the crossing
+bonds in each larger free box. That increases the numerator because
+each bond expectation is nonnegative. Now delete the crossing
+bonds in both numerator and denominator as before.
+\item The transverse factor is at most the ratio with transverse
+unit boundary $v$ on $D$. Condition on the transverse spins
+outside $D$ at $s$. This gives a finite partition ratio, increasing
+the strengths on bonds incident to $i$. At every intermediate
+strength the internal edge expectations are bounded above by their
+aligned values by the planar or sign comparison. For a crossing
+edge out of $i$ the derivative has in addition the actual exterior
+length, bounded by one. Each aligned upper bound increases when
+all exterior lengths are set to one. Integrate the log derivative
+and then average over the conditioning.
+\end{enumerate}
+The two upper factors together are exactly the one-site density
+ratio for the full transverse boundary $v$. Its amplitude kernel is
+attractive by the ghost calculation. The single-site coupling argument
+of Section~\ref{sec:caps} proves the claim, fixing the exterior $q$
+and sampling the middle chain in its conditional equilibrium. The
+ratio comparison is needed only almost everywhere. The conditional
+one-site density is positive and absolutely continuous relative
+to the prior, so almost sure sign uniqueness suffices.
+
+It follows on increasing $D$ that \eqref{eq:caporder} holds for this
+axis. Moreover, in three components $\eta$ is invariant under rotations
+about $u$. Indeed use the charged polynomial tests of
+Section~\ref{sec:caps}. Condition inside $D$ on the longitudinal
+components and the transverse exterior. The absolute expectation
+is bounded using aligned transverse boundary and exterior lengths
+one. The resulting increasing function of $q$ in $D$ is controlled
+by the finite-cube order just proved, so again its mean tends to zero.
+For two nonparallel axes this yields full rotational symmetry.
+For two-component spins this symmetry holds already without any
+regularity assumption. In either case equality follows in
+\eqref{eq:caporder} and by rotation all absolute projections have
+their reference laws. The reconstruction in Section~\ref{sec:caps}
+uses only this last fact and the Gibbs property, giving $\eta=\mu_\beta$.
+
+For extremality, a component in any nontrivial two-term convex
+decomposition of $\mu_\beta$ into Gibbs states is absolutely continuous
+with respect to it. The full-measure conclusion of
+Proposition~\ref{prop:signs} passes to that component for each of
+two fixed orthogonal axes. The preceding assertion identifies
+the component with $\mu_\beta$.
+\end{proof}
+\begin{corollary}\label{cor:cost}
+Let $0<\beta\le\beta_c$. The convergence in Theorem~\ref{thm:caps}
+still holds if the exterior spins $b_j$ admit comparison spins $c_j$
+as in that theorem with
+\[
+  \sup_\Lambda\sum_{i\in\Lambda}
+       \left|\sum_{j\notin\Lambda:\,j\sim i}(b_j-c_j)\right|<\infty .
+\]
+In particular one may change a bounded number of exterior spins
+arbitrarily. More generally it suffices that the relative entropy
+of the interior spin law on $\Lambda$ with exterior $b$ with
+respect to that with exterior $c$ stay bounded. These conclusions
+are uniform for fixed bounds and, in three components, fixed
+separation of the two normals.
+\end{corollary}
+
+\begin{proof}
+A bound $C$ in the display changes the exponent by at most $\beta C$
+uniformly, hence costs at most $2\beta C$ in relative entropy.
+For the general assertion let $P_\Lambda,Q_\Lambda$ be the two
+laws in the stated order and take a subsequential local limit
+$\eta$ of $P_\Lambda$. For every continuous real cylinder function $f$,
+Jensen's inequality and Theorem~\ref{thm:caps} give
+\[
+ \eta(f)-\log\mu_\beta(e^f)
+ \le \liminf_\Lambda D(P_\Lambda\Vert Q_\Lambda)
+\]
+along that subsequence. This implies $\eta\ll\mu_\beta$. Indeed
+continuous cylinder functions are uniformly dense in continuous
+functions on the compact product. For a compact $\mu_\beta$-null set
+take $f$ equal to $t$ there and zero outside an open neighborhood of
+$\mu_\beta$-measure at most $e^{-t}$, with $0\le f\le t$.
+Let $t$ tend to infinity and use inner regularity.
+
+The limit $\eta$ is Gibbs by continuity of the finite-set kernels.
+By absolute continuity it inherits the regularity of any two fixed
+orthogonal axes from $\mu_\beta$. Theorem~\ref{thm:axes} gives
+$\eta=\mu_\beta$, and compactness yields uniformity.
+\end{proof}
+\section{A geometric test using the actual spins}\label{sec:fk}
+
+For each fixed axis $u$ use $r_i,\sigma_i,q_i,\omega_i$ as in
+Section~\ref{sec:axes}. Given the spins, open edges independently,
+with probabilities
+\[
+       p_{ij}{\bf1}_{\{\sigma_i=\sigma_j\}},
+       \qquad p_{ij}=1-\exp(-2\beta r_i r_j).
+\]
+These are the embedded Ising random-cluster bonds. Each connected
+component has a sign, called its color. Write $\mathbb P_{\eta,u}$
+for the joint law for a Gibbs state $\eta$. We say that opposite
+colors coexist if there are both an infinite positive component
+and an infinite negative component.
+
+\begin{theorem}\label{thm:opposite}
+Let $0<\beta\le\beta_c$. If coexistence has probability zero for
+one axis in the XY model, or for two nonparallel axes in the
+Heisenberg model, then $\eta=\mu_\beta$. In particular any other
+extremal Gibbs state must exhibit coexistence almost surely for
+each fixed axis in the XY case and for each fixed axis with at most
+one exception, up to sign, in the Heisenberg case. Yet in both models
+\begin{equation}\label{eq:fk-density}
+   \lim_{L\to\infty}\sup_{\eta,u,z}
+   \frac{1}{|B_L|}\sum_{x\in z+B_L}
+            \mathbb P_{\eta,u}(x\leftrightarrow\infty)=0,
+\end{equation}
+where the supremum is over all Gibbs states at $\beta$, unit vectors
+and lattice translates.
+\end{theorem}
+
+\begin{proof}
+Fix an axis with zero coexistence probability. Given all $q$ and
+all transverse directions the signs have an Ising Gibbs law with
+couplings $J_{ij}=\beta r_i r_j$, and coexistence still has probability
+zero almost surely. We first work with one such conditional law.
+
+\paragraph{Comparison in a finite set of edges.}
+Let $D$ be a finite cube and leave its internal edge set $E_D$
+unobserved. Reveal all bonds outside $E_D$, including those crossing
+the boundary of $D$. This partitions the vertices of $D$ according
+to their open connections using only revealed edges. Reveal the
+colors of all infinite components in this exterior graph.
+Such colors, if present, must agree since the exterior components
+are contained in components of the same colors after the remaining
+edges are sampled. We do not prescribe any distribution for the
+colors at infinity.
+
+To see the conditional rule, first condition on every bond of
+$E_D$ being closed. This event has conditional probability at least
+$\prod_{e\in E_D}(1-p_e)>0$ even given the signs and exterior bonds.
+Every finite exterior component touching $D$ then has an independent
+fair color. Indeed the joint weight of the signs and the bonds on
+any finite set of edges has edge factors, up to constants,
+\[
+    (1-p_e){\bf1}_{\{e\ {\rm closed}\}}
+   +p_e{\bf1}_{\{e\ {\rm open}\}}{\bf1}_{\{\sigma_i=\sigma_j\}} .
+\]
+This follows by multiplying the Ising conditional weights by the
+bond probabilities. Flipping the signs of one finite component
+preserves every factor. Apply this on each event specifying its
+finite vertex set and then use the finitely many flips for all
+components touching $D$. The flips also preserve the observed
+colors at infinity.
+
+Relative to this all-closed event, opening precisely $A\subseteq E_D$
+multiplies the weight by $\prod_{e\in A}p_e/(1-p_e)$ times the
+indicator of agreement across $A$. After summing the fair colors the
+indicator contributes $2^{k(A)-k(\varnothing)}$, where $k(A)$ counts
+components of the partition joined by $A$ after identifying all
+infinite exterior parts as one vertex if there are any. Indeed one
+common prescribed color contributes no factor of two, both before
+and after the joining. Thus the interior bonds have the Ising
+random-cluster law with this boundary identification. Its single-edge
+open probabilities given all other edges are $p_e$ for joined endpoints
+and $p_e/(2-p_e)$ otherwise. Hence it dominates the free law on $D$
+by ordered single-edge updates. Moreover the sign correlation for two
+sites in $D$ equals the corresponding connection probability with
+this identification. Distinct unpinned parts have independent fair
+colors. In particular it is at least the free Ising correlation in
+$D$ and is nonnegative for any pair of sites.
+
+These conclusions apply also after changing finitely many positive
+couplings to other positive values and tilting the sign law by
+the exponential of the corresponding energy change. The spin law
+is then equivalent to the original conditional law. At fixed signs
+use common uniform random variables for the bond trials, so only
+the altered edges can change.
+The existence of an infinite component of either specified color is
+unchanged by finitely many changes, since the graph is locally finite.
+
+\paragraph{Applying the one-site comparison.}
+In the density ratio for changing $q_i$ from $s$ to $s'>s$ in
+$(0,1)$ write the exponential of the interaction change as the
+product of the sign and transverse factors. First average the sign
+factor conditional on the transverse directions as well as $q$ at
+$s$. Its log expectation is obtained by integrating the sign
+edge correlations along the decreasing couplings. By the preceding
+comparison this is bounded above by the log partition ratio for
+free signs in $D$, using nonnegativity for any changed crossing
+edge. The bound is independent of the transverse directions.
+Now average the transverse factor given $q$ alone. Its conditional
+specification is the transverse spin model, so the aligned upper
+bound in Section~\ref{sec:axes} applies. This order of conditioning
+requires no independence of the two systems. As there, the
+one-site density comparison is needed only for almost every
+starting value. Thus the same order on $q$ and the same symmetry
+conclusions hold. The proof of Theorem~\ref{thm:axes} from the
+finite-cube order onward proves the first assertion.
+
+For fixed $u$ the conditional probability of coexistence given the
+spins is zero or one by the independent bond tail law. It is a tail
+function of the spins since changing finitely many spins changes
+only finitely many bond tests and colors. In an extremal Gibbs state
+every tail event has probability zero or one, since conditioning
+on a nontrivial tail event and on its complement would decompose
+the state into two Gibbs states. This proves the assertion for
+extremal states, separately for each fixed axis.
+
+\paragraph{Spatial density.}
+For $\mu_\beta$ the conditional signs have a unique Gibbs law by
+Proposition~\ref{prop:signs} and Theorem~\ref{thm:stationary}.
+For each such environment use plus signs outside a growing cube.
+In finite volume the probability of connection to the fixed plus
+boundary is the plus mean, by the same fair-color calculation.
+In particular, for the infinite-volume sign law, the probability
+of reaching the boundary of a fixed smaller cube from $x$ is at
+most the plus mean in that smaller cube. Apply the finite-volume
+wired comparison to its internal edges in the larger plus system,
+then take the larger volume to infinity. Here the smaller cube's
+boundary vertices are identified, so reaching them is measured
+by the plus mean with these vertices pinned. Taking the smaller
+cube to infinity gives zero probability of an infinite component
+at $x$.
+
+If \eqref{eq:fk-density} failed, take a sequence of the indicated
+states and boxes with averages bounded away from zero. Rotate the
+axes to one fixed axis and average the translated states over the
+boxes. Every subsequential limit is a stationary Gibbs state and
+thus equals $\mu_\beta$. For any fixed distance the probability
+of an open connection to that distance is a continuous local
+expectation, since the opening probability is
+$1-\exp(-2\beta\max\{0,(S_i\cdot u)(S_j\cdot u)\})$.
+It would stay bounded away from zero in the limit at every distance,
+contradicting absence of infinite components under $\mu_\beta$.
+\end{proof}
+\section{Contacts between the two colors}\label{sec:contacts}
+
+A contact is a nearest-neighbor edge between infinite components
+of opposite colors. Such an edge is necessarily closed. We first
+show that finitely many contacts imply spatial separation at every
+fixed scale. We then determine the spin law seen from every sequence
+of sites escaping to infinity under this hypothesis.
+
+\begin{lemma}\label{lem:separation}
+Fix an axis, write $A_+,A_-$ for the unions of the infinite components
+of the two colors, and let $N$ be the number of edges from $A_+$ to
+$A_-$. For every fixed integer $R\ge1$ there is $C_R<\infty$
+depending only on $n,d,\beta,R$ such that
+\[
+ \mathbb E_{\eta,u}\!\left[
+ {\bf1}_{\{N\le M\}}
+ \#\{(x,y)\in A_+\times A_-:\ |x-y|_1\le R\}\right]
+ \le C_R(M+1)
+\]
+for every integer $M\ge0$. Thus almost surely, either infinitely
+many edges join the two colors at infinity, or their mutual distance
+outside growing boxes tends to infinity.
+\end{lemma}
+
+\begin{proof}
+Each indicated pair yields a simple path of length at most $R$
+between opposite infinite components whose internal vertices
+belong to finite components. Indeed, shorten a shortest path using
+the first visit to $A_-$ and the last preceding visit to $A_+$.
+The number of original pairs per resulting path is bounded in terms
+of $R,d$. Paths of length one already count contacts.
+
+Fix a longer candidate path $v_0,\ldots,v_k$ from positive to
+negative. On the event in question change the spins at
+$v_0,\ldots,v_{k-1}$ to independent uniform samples from the cap
+$\{s:s\cdot u>1/2\}$. Keep all bonds incident to $v_0$ unchanged
+except for the edge to $v_1$. Open the successive edges through
+$v_{k-1}$, leaving the last edge to $v_k$ closed. Close all
+other edges incident to $v_1,\ldots,v_{k-1}$.
+In this instruction any edge to $v_0$ kept unchanged is already
+closed unless it is the first edge to be opened. Only finite
+components are cut. The two original unions of infinite components
+persist, and the newly added infinite-component sites are exactly
+the internal vertices of the path. Thus the last edge is now a
+contact and there are at most $M+2dR$ contacts in total.
+
+For this fixed path the image of the restricted joint law is
+bounded by a constant times the original joint law on the indicated
+output event. To see the uniformity, condition on the exterior spins
+and all bonds not incident to the changed sites. The spin density
+is bounded above and below relative to product surface probability
+with constants depending only on $d,\beta,R$. Sum over the bounded
+number of old incident bond patterns. Newly forced open edges have
+probability at least $1-e^{-\beta/2}$ and closed edges at least
+$e^{-2\beta}$. At a retained open edge from $v_0$ to the exterior the
+old opening probability is at most twice the new one by concavity of
+$1-e^{-t}$ and positivity of both old and new signs at $v_0$.
+In fact if the exterior amplitude is $b$, the old probability
+is bounded by $1-e^{-2\beta b}$ and the new one is at least
+$1-e^{-\beta b}$. Their ratio at $b>0$ is at most two.
+At $b=0$ no retained opening is possible. The cap restriction costs a fixed factor per spin.
+
+Finally sum over the candidate paths. Each output configuration
+occurs in the indicated output events for at most a constant times
+$M+2dR$ paths, by counting paths backwards from their last edges.
+This gives the claimed bound. Countability of $R$ and $M$ yields
+the almost sure assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:farcontacts}
+Let $0<\beta\le\beta_c$ and let $\eta$ be any Gibbs state.
+Suppose the number of contacts is almost surely finite for one
+axis in the XY model or for two nonparallel axes in the Heisenberg
+model. Then the law of $(S_{z+x})_{x\in\mathbb Z^d}$ under $\eta$
+converges locally to $\mu_\beta$ as $|z|\to\infty$, without averaging
+over translates.
+\end{proposition}
+
+\begin{proof}
+Take any sequence of translates $\eta_j$ with $|z_j|\to\infty$
+converging locally to $\xi$. The limit is Gibbs. Fix one of the
+specified axes and any finite cube $D$. Lemma~\ref{lem:separation}
+and bounded convergence imply
+\[
+ \mathbb P_{\eta_j,u}
+   (D\cap A_+\ne\varnothing,\ D\cap A_-\ne\varnothing)
+       \longrightarrow 0 .
+\]
+We use this estimate only in the approximating states. Existence
+of infinite components need not be a continuous event.
+
+Write $Y_i=S_i-(u\cdot S_i)u$ and $Y=(Y_i)_i$, so that
+$q_i=|Y_i|$ and $r_i=\sqrt{1-q_i^2}$. For numbers $0<c_e\le1$
+equal to one except on a fixed finite set of edges, put
+\[
+ W_c=\exp\left(\sum_{e=ab}(c_e-1)\beta
+                              (u\cdot S_a)(u\cdot S_b)\right).
+\]
+In the state tilted by $W_c$, conditional on $Y$ the signs have
+couplings $c_eJ_e$ with $J_{ab}=\beta r_a r_b$. Sample bonds
+with these couplings using the same independent uniform variables
+as before. Only deletions can occur, so a site in an infinite
+component is still in an infinite component of its color in the
+original graph. The change of spin density is bounded uniformly in
+$j$. Consequently the displayed probability still tends to zero
+under this joint change.
+
+For $x,y\in D$ let $g^0_{D,cJ}(x,y)$ denote the free finite sign
+correlation in $D$. For any nonnegative continuous cylinder function
+$h$ of $Y$, the comparison in the proof of
+Theorem~\ref{thm:opposite} gives
+\[
+ \eta_j\big[h(Y) W_c
+       \big(\sigma_x\sigma_y-g^0_{D,cJ}(x,y)\big)\big]\ge -o(1).
+\]
+Indeed, expose $Y$, the exterior bonds and their infinite colors
+in the tilted system. The comparison holds unless infinite exterior
+components of opposite colors both touch $D$. The latter event
+implies the one just bounded, and the absolute error costs at most
+$2\|h\|_\infty\|W_c\|_\infty$ times its probability under the
+normalized tilted law.
+
+The integrand is bounded and continuous outside the null event of
+zero longitudinal projections at $x$ or $y$. Passing to the limit
+and testing against all such $h$ proves
+\[
+ \frac{\xi(W_c\sigma_x\sigma_y\mid Y)}{\xi(W_c\mid Y)}
+          \ \ge\ g^0_{D,cJ}(x,y)
+ \qquad\text{almost surely}.
+\]
+Use a common conditional sign kernel and first take rational $c_e$.
+Countability gives the inequality simultaneously for all such
+finite changes, cubes and pairs. Both sides are continuous in the
+finitely many multipliers for each fixed environment. The same
+inequality therefore holds for arbitrary real multipliers in the
+indicated range, including choices depending on $Y$.
+
+In particular it holds along the decrease of the sign couplings
+when $q_i$ is raised from $s$ to $s'$ in $(0,1)$. The incident
+multipliers decrease from one to
+$\sqrt{(1-(s')^2)/(1-s^2)}$. For a crossing edge one may use a
+larger cube to get nonnegativity. This is exactly the lower bound
+needed for the sign correlations in the one-site density comparison
+of Theorem~\ref{thm:opposite}. The remaining transverse comparison
+uses just the Gibbs property of $\xi$. Applying the argument on
+the specified axis or axes gives $\xi=\mu_\beta$. Compactness
+concludes the proof.
+\end{proof}
+
+In particular, an extremal Gibbs state with some other local limit
+at infinity must have infinitely many contacts almost surely for
+each fixed axis in the XY model and for each fixed axis with at
+most one exception up to sign in the Heisenberg model. Indeed,
+finiteness of the number of contacts is unchanged by finite
+modifications of spins and bonds. Removing finitely many edges
+cuts off only finitely many finite pieces from the affected
+infinite components, and adding finitely many can attach only
+finitely many finite components. Thus the same tail argument as
+in Theorem~\ref{thm:opposite} applies. This leaves open whether
+a different Gibbs state could converge locally to $\mu_\beta$
+along every sequence escaping to infinity.
+
+\section{Finitary sampling and translation symmetries}\label{sec:surface}
+
+In this section $0<\beta\le\beta_c$, $\mu=\mu_\beta$ and
+$B_R(x)=x+B_R$. For probability measures write
+$\|P-Q\|_{\rm TV}=\sup_E |P(E)-Q(E)|$.
+
+\begin{theorem}\label{thm:surface}
+Fix an integer $k\ge0$ and a constant $a>0$. Then
+\[
+ \lim_{R\to\infty}
+ \sup_{\eta,A}\frac1{|A|}\sum_{x\in A}
+    \big\|\eta_{B_k(x)}-\mu_{B_k(x)}\big\|_{\rm TV}=0 ,
+\]
+where $A\subseteq B_R$, $|A|\ge aR^{d-1}$, and $\eta$ ranges
+over arbitrary mixtures of Gibbs kernels on $B_{4R}$.
+In particular a Gibbs state invariant under $d-1$ linearly
+independent lattice translations equals $\mu$. This conclusion
+still holds if each translation is accompanied by a fixed
+orthogonal spin transformation.
+\end{theorem}
+
+The proof uses two applications of an entropy estimate. First
+we compare samples throughout a box. A single layer with few
+discrepancies then gives an entropy bound smaller than the
+surface area. This lets us make the second comparison on sets
+of the size in the theorem.
+
+\begin{proposition}\label{prop:coding}
+The law $\mu$ can be sampled by a translation-equivariant
+measurable map of independent identically distributed site
+labels. Almost surely the output at each site is determined
+exactly by the labels in a finite random neighborhood.
+\end{proposition}
+
+\begin{proof}
+Use a countable sequence of independent uniforms in $(0,1)$
+at each site. We first sample preliminary spins. All stages
+use fresh labels.
+
+\paragraph{Two bounds on the first amplitude.}
+In each finite cube sample $r_i=|S_i^1|$ with exterior spins
+along the first axis for the upper law, and along the second
+axis for the lower law. Give each site an independent uniform
+priority and an independent uniform quantile. Visit the sites
+of the cube in increasing priority order and sample each next
+coordinate by its quantile conditional on the preceding values.
+Use the same priorities and quantiles in both laws and in
+every cube.
+
+The upper samples decrease and the lower samples increase
+as the cube grows. We give the conditional comparison behind
+this assertion. In the larger cube fix arbitrary amplitudes
+outside the smaller cube. For a change of one amplitude
+$r_i$ upwards in the smaller cube, with the others fixed,
+compare ratios of the two partition factors as in
+Section~\ref{sec:caps}.
+\begin{enumerate}
+\item With upper boundary data, the sign ratio in the larger
+cube is at most that in the smaller cube. Condition on the
+exterior signs and use the aligned comparison with exterior
+amplitudes raised to one, integrating the edge derivatives.
+The transverse strengths decrease and the transverse system
+is free. Its ratio is also at most the smaller-cube ratio,
+since deleting crossing interactions decreases the internal
+edge means and the crossing means are nonnegative.
+\item With lower data the signs are free. Their ratio is at
+least the smaller-cube ratio by deleting crossings. In the
+transverse system use the aligned upper bound for the edge
+means conditional on exterior directions. The negative change
+of strengths gives the lower bound for its partition ratio.
+\end{enumerate}
+These arguments also place the free law between the two
+laws on the same cube. Both bounding laws are attractive
+by the mixed derivative calculation with a ghost. Thus if
+some amplitudes are fixed inside the smaller cube in the
+indicated order, the remaining laws have the same order.
+Indeed update the remaining sites by common quantiles and
+pass to equilibrium, as in Section~\ref{sec:caps}. The
+one-site ratios use only continuous positive finite partition
+functions and extend to endpoints. At each common site of
+two priority lists, the earlier sites inside the smaller cube
+are the same. Condition on all exterior amplitudes in the
+larger law and then average over those not yet observed.
+The next two quantiles are therefore ordered by induction.
+
+By aligned convergence in Section~\ref{sec:caps}, both limits
+have the same law, so the ordered limits coincide almost surely.
+The infimum of the upper samples over all cubes containing a
+site agrees with this limit along any exhaustion. This choice
+makes the rule translation equivariant.
+
+\paragraph{The other components.}
+For $n=3$ use the same two bounds with fresh priorities
+and quantiles for the relative amplitude $t_i=|S_i^2|/q_i$
+at the sampled $r$, where $q_i=\sqrt{1-r_i^2}$. Use the
+planar model with strengths $\beta q_iq_j$, also on
+crossing edges. The comparisons just given work for these
+fixed nonnegative couplings. The last part of
+Section~\ref{sec:caps} proves that the two planar amplitude
+limits agree for almost every $r$ and give the required
+conditional distribution. The last absolute component
+is determined in both models. Finally, given all absolute
+components, use the same scheme with fresh labels separately
+for each coordinate sign, with plus and minus exterior signs.
+Here the conditional comparisons follow from the ordered
+Ising kernels with the actual amplitudes. The two limits
+agree by Proposition~\ref{prop:signs}. Reconstruction in
+Section~\ref{sec:stationary} gives preliminary spins of law $\mu$.
+
+For almost every label array, each preliminary spin is confined
+to sets of arbitrarily small diameter by finite label data.
+For the first amplitudes use the two bounds on increasing
+cubes. For the second stage, on a fixed cube the sampled
+amplitudes depend continuously on the finitely many first
+amplitudes needed, including the exterior neighbors. This
+follows from bounded convergence in the finite partition
+functions and strict increase of the conditional distribution
+functions on the full interval. Take extrema over the preceding
+bounds. One can first choose the cube to make the true gap
+small and then narrow those input intervals. For signs on a
+fixed cube the deciding probabilities are continuous at each
+fixed pattern of earlier signs. Almost surely no fresh quantile
+equals such a threshold at the true amplitudes, simultaneously
+over the countable family of cubes and patterns. Narrowing
+the intervals thus determines each of the two finite sign
+samples. Eventually the upper and lower signs agree at the
+site in question. All these bounds can be tested measurably
+by finite searches of increasing radius, taking extrema of
+continuous functions on compact intervals.
+
+\paragraph{An exact final sweep.}
+Give sites new independent priorities. Greedily color each
+site by the first of $2d+1$ colors absent from neighbors
+of lower priority. This rule requires only finitely many
+labels almost surely, since the probability of a descending
+path of length $l$ from a fixed site is at most
+$(2d)^l/(l+1)!$. Process colors successively, resampling
+all sites of one color from their single-site Gibbs laws.
+Conditional on the coloring this preserves $\mu$, since
+sites of one color are nonadjacent. For each cylinder only
+finitely many updates in that color matter.
+
+At $i$ try independent pairs of a uniform spin $s$ and
+a uniform real $u$ in $(0,1)$ until
+\[
+       u<\exp\left(\beta\sum_{j\sim i}(s\cdot S_j-1)\right).
+\]
+Here the neighbors have their current values. The accepted
+spin has the desired law. Each trial succeeds with probability
+at least $e^{-4d\beta}$ and equality has probability zero.
+Thus all comparisons for the finitely many trials are decided
+by sufficiently accurate preliminary neighbors and the exact
+outputs of earlier colors. Dependencies through earlier colors
+have bounded depth.
+
+For precision, let $\mathcal F_l(i)$ contain the labels in
+$B_l(i)$ and no others. At radius $l$ allow all choices of the
+bounding cubes above contained in $B_l(i)$, requiring also
+that any inputs on exterior neighbors used in the calculation
+are certified there. Require, for each color used, a finite
+tree of earlier neighbors with every priority comparison
+inside the box, including those needed to determine that
+there are no further earlier neighbors. Allow up to $l$ trials
+at each resampled site. Require a strict decision throughout
+each proposed input interval for each sign or acceptance test
+used, including the rejections before the accepted trial.
+
+For any fixed finite list of choices these tests are Borel
+in the available labels. On each priority order the successive
+amplitude quantiles are Borel in the labels and continuous in
+the input amplitudes. Each extremum over a box of intervals
+with measurable endpoints is measurable by mapping a fixed
+unit cube affinely onto it and using a countable dense subset
+of the unit cube. Use the same argument for the acceptance
+threshold as a function of the spins, or of enclosing coordinate
+intervals. Thus existence of such a certificate is in
+$\mathcal F_l(i)$ by a countable union. It persists as $l$
+grows. The first successful radius is a stopping time for
+this filtration. It is almost surely finite by the finite
+dependencies and strict comparisons just proved, without
+requiring a uniform radius over sites. Every certificate forces
+the same output for all completions in the common invariant
+set of full probability. All choices are relative to $i$,
+so the resulting map commutes with translations.
+\end{proof}
+
+\begin{lemma}\label{lem:label}
+Let $p(l)$ be the probability that the certificate radius
+at zero exceeds $l$. For a law $\rho$ on spins in a finite
+set $D$ with $H=D(\rho\Vert\mu_D)<\infty$, and any integer
+$l\ge1$, there is a coupling of $\rho,\mu_D$ with
+\[
+ \mathbb E\sum_{i\in D}{\bf1}_{\{S_i\ne S'_i\}}
+ \le |D|p(l)+(2l+1)^d\sqrt{|D|H/2}.
+\]
+\end{lemma}
+\begin{proof}
+Tilt the product law of labels by $(d\rho/d\mu_D)(S_D)$
+using Proposition~\ref{prop:coding}. The entropy of this
+tilt equals $H$. On the finite union of the $B_l(i)$,
+$i\in D$, couple the tilted and product labels sequentially.
+At each site maximally couple the tilted conditional law
+given its own past with the original one-site law. Equivalently,
+draw from the common part of the two distributions with its
+full mass and couple the residual distributions independently.
+Let $U=\bigcup_{i\in D} B_l(i)$ and write $\gamma$ for
+the product label law and $\widetilde\gamma$ for its tilt.
+Let $e_j$ be the probability of a label mismatch at $j\in U$.
+With $K_j$ the conditional law of the tilted label given its
+preceding labels, we have
+\[
+ \sum_{j\in U}e_j^2
+   =\sum_{j\in U}\big(\mathbb E\|K_j-\gamma_j\|_{\rm TV}\big)^2
+   \le\tfrac12\sum_{j\in U}\mathbb E D(K_j\Vert\gamma_j)
+   =\tfrac12 D(\widetilde\gamma_U\Vert\gamma_U)
+   \le H/2.
+\]
+The inequality uses Jensen and Pinsker. Indeed, projecting
+onto any event reduces entropy and binary relative entropy
+as a function of the first parameter has second derivative
+at least four. The last two steps use the entropy chain rule
+and restriction to $U$.
+Extend both laws by conditional
+sampling. The tilt is absolutely continuous, so a certificate
+of radius at most $l$ in the product sample and matching
+labels on $B_l(i)$ ensure equal outputs at $i$. Put $V=(2l+1)^d$ and
+$w_j=\#\{i\in D:j\in B_l(i)\}$. The sum of the mismatch
+probabilities for the outputs is at most
+\[
+  |D|p(l)+\sum_{j\in U}w_j e_j
+   \le |D|p(l)+\left(\sum_{j\in U}w_j^2\right)^{1/2}
+                                     \sqrt{H/2}.
+\]
+Since $w_j\le V$ and $\sum_j w_j=|D|V$, the sum of squares
+is at most $|D|V^2$. This proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:surface}]
+On $B_{4R}$ the entropy of $\eta$ relative to $\mu$ is
+$O(R^{d-1})$, by the crossing energy bound for any two
+boundary data. Lemma~\ref{lem:label} gives couplings with
+$o(R^d)$ expected disagreements, uniformly in $\eta$, by
+taking $R$ to infinity at fixed $l$ and then increasing $l$.
+Choose a deterministic $j$ between $2R$ and $4R-1$ such that
+the layer $B_{j+1}\setminus B_j$ has $o(R^{d-1})$ expected
+disagreements. Given that layer, each interior law on $B_j$
+is the Gibbs kernel for its respective boundary. For two
+fixed layers differing at $m$ sites these kernels have
+relative entropy at most $8d\beta m$, bounding both the
+interaction change and its log normalizer. Joint convexity
+over the coupled layers and restriction now give
+\[
+    D(\eta_{B_{2R}}\Vert\mu_{B_{2R}})=o(R^{d-1})
+\]
+uniformly. Apply Lemma~\ref{lem:label} again on
+$D=\bigcup_{x\in A}B_k(x)\subseteq B_{2R}$ for large $R$.
+The entropy there is $o(|A|)$ and $|D|\le |B_k||A|$.
+Thus the expected disagreement count is $o(|A|)$. Each
+disagreement affects at most $|B_k|$ tests of entire
+patches, proving the asserted bound in total variation.
+
+Finally take the points of the translation subgroup in $B_R$
+as centers. There are at least $cR^{d-1}$, by taking integer
+combinations of the given vectors with coefficients of size
+at most a sufficiently small multiple of $R$. Each distance
+in the average is the distance at the origin by stationarity
+and orthogonal invariance of $\mu$, even when the translations
+of $\eta$ require compensating transformations. Thus it
+vanishes for every fixed $k$, which proves equality.
+\end{proof}
+
+\section{Pointwise decay and finite differences}\label{sec:decay}
+
+Put $\mu=\mu_\beta$. Write $G(x)=\mu_\beta(S_0\cdot S_x)$, $D_h F(x)=F(x+h)-F(x)$
+and $|x|=\|x\|_\infty$. The notation $D^\alpha$ uses forward
+unit coordinate differences.
+\begin{theorem}\label{thm:decay}
+For $0<\beta\le\beta_c$ and every multi-index $\alpha$,
+\[
+             |D^\alpha G(x)|\le C_{\alpha,d,n,\beta}
+                        (1+|x|)^{2-d-|\alpha|}.
+\]
+\end{theorem}
+For related uses of reflection positivity to compare correlations
+at different sites see Lees and Taggi~\cite[Section 4]{LT}.
+We choose the periodic lattice separately for each diagonal.
+Theorem~\ref{thm:main}
+identifies the limits. We use convexity on the space of
+reflected observables, without a pointwise monotonicity
+assumption on off-axis correlations.
+
+\paragraph{The reflections.}
+Use normals $h$ of the forms $\pm e_i$ and $\pm e_i\pm e_j$
+for $i\ne j$. Put $a=h\cdot h$. For every integer $m$
+the reflection
+\[
+             \vartheta_m(z)=z-(2z\cdot h/a+m)h
+\]
+about $z\cdot h=-ma/2$ preserves the lattice. The law $\mu$
+is reflection positive for observables supported in the
+closed upper half-space. That is,
+$\mu(F\cdot\vartheta_m F)\ge0$ for every real vector-valued
+local continuous test there, with the reflection acting
+on the sites alone.
+
+For an axial plane use ordinary even tori as in Section 2
+of this paper. Through sites, condition on the two fixed
+layers, leaving independent halves interchanged by the
+reflection. Between sites use positive definiteness of the
+crossing factors $\exp(\beta S_x\cdot S_y)$, by expansion
+in tensor powers. For diagonal planes it suffices by symmetry
+to take $h=e_1+e_2$ and the plane at zero. Use the quotient
+by the period lattice generated by
+\[
+        L(e_1+e_2),\quad L(e_1-e_2),\quad Le_3,\ldots,Le_d .
+\]
+The level $z_1+z_2$ is well defined modulo $2L$.
+Both level zero and level $L$ are fixed pointwise by the
+reflection on the quotient. Steps change the level by at
+most one. Conditioning on those two layers thus gives
+independent reflected halves and the desired positivity.
+Translations give every integer level. The shortest nonzero
+period tends to infinity, so every local limit is Gibbs
+and stationary. Theorem~\ref{thm:main} gives the same $\mu$ for all
+these choices, proving the assertion.
+
+\paragraph{Normal differences.}
+More generally put $H(x)=\mu(F_0\cdot F_x)$ for a continuous
+real vector function of a single spin, the same at each
+site. For a finite list of sites $y_i$ with $y_i\cdot h\ge0$
+let
+\[
+        A_m(i,j)=H(y_j-\vartheta_0 y_i+mh),\qquad m\ge0 .
+\]
+These are real symmetric matrices by reflection invariance.
+Lattice symmetries preserve $\mu$ by stationary uniqueness.
+For every $k\ge0$ let $B_m^k=(1-T)^k A_m$, where $T$
+increments $m$. Then
+\begin{equation}\label{mono}
+          B_m^k\succeq0,\qquad
+          B_m^k\preceq C_k (1+m)^{-k} A_0
+              \quad\text{in positive semidefinite order}.
+\end{equation}
+For $k=2l$, use reflection about $\vartheta_m$ on the
+observables
+$\sum_{r=0}^l(-1)^r\binom lr F_{y_i+rh}$.
+This gives the first assertion for even $k$ by convolution.
+For odd $k$ the quadratic forms of $B_m^{k-1}$ are convex
+in $m$ by positivity at $k+1$, and bounded, hence decreasing.
+This proves positivity for every $k$ and also decrease at
+every order. For the second assertion telescope
+$B_m^{k-1}-B_{m+1}^{k-1}=B_m^k$ from $\lfloor m/2\rfloor$
+through $m$. This bounds $B_m^k$ by
+$2 B_{\lfloor m/2\rfloor}^{k-1}/(1+m)$, giving the claim
+by induction starting with $A_m\preceq A_0$.
+
+Let $M_H(R)=\sup_{|z|\ge R}|H(z)|$. For $R$ sufficiently
+large and $x\cdot h\ge R/2$ take $p=\lfloor R/32\rfloor$,
+$y_1=p h$, $y_2=x-2p h$. Both are on the allowed side.
+The off-diagonal of $A_p$ is $H(x)$ and the two diagonal
+arguments at $m=0$ have sup norm at least $R/32$.
+By \eqref{mono} and Cauchy--Schwarz this gives
+\begin{equation}\label{diff}
+                  |D_h^k H(x)|\le C_k R^{-k} M_H(R/32).
+\end{equation}
+
+\paragraph{From averages to a point.}
+By Lemma~\ref{lem:frombelow} and stationary uniqueness the spectral
+measure of $G$ has density bounded by $C/|t|^2$ and no atom.
+For a lattice box $A$ of side $l$ this implies
+\[
+          \sum_{u,v\in A}G(u-v)\le C l^{d+2}.
+\]
+Use the trivial Fourier sum bound $|A|$ below frequency
+$1/l$ and Parseval above it. Also $G\ge0$ by the coordinate
+expansion on the approximating tori. Using a box of side
+$4r$ and counting pairs of each displacement gives
+\begin{equation}\label{sum}
+                       \sum_{|z|\le r}G(z)\le C r^2
+                            \qquad(r\ge1).
+\end{equation}
+
+Fix $|x|=R$ and take $x_1=R$ by symmetry. The vectors
+\[
+ h_1=e_1,\qquad h_j=e_1+s_j e_j\quad(2\le j\le d),
+ \qquad s_j\in\{\pm1\},\quad s_j x_j\ge0 ,
+\]
+form a unimodular basis and satisfy $h_j\cdot x\ge R$.
+Thus \eqref{diff} applies throughout $|z-x|\le R/4$.
+For $0<\delta<1/16$, each $z$ within $\delta R$ of $x$
+is reached in at most $2d\delta R$ signed basis steps,
+staying within $R/4$ if $\delta$ is small depending on $d$.
+Telescoping the first difference and using \eqref{sum}
+on averaging yields
+\[
+             G(x)\le C_\delta R^{2-d}
+                            +C_d\delta M_G(R/32).
+\]
+The coefficient of $\delta$ is independent of $\delta$.
+Using this for every $|x|\ge R$, take the supremum and
+multiply by $R^{d-2}$. Choose $\delta$ with
+$C_d\delta\,32^{d-2}<1/2$. Iteration down to a fixed
+radius gives $M_G(R)\le C R^{2-d}$. The same basis paths
+in \eqref{diff} now give the first coordinate differences
+of order $R^{1-d}$.
+
+\paragraph{Mixed differences.}
+We give the remaining step for any $H$ as above satisfying
+$M_H(R)\le C R^{-b}$, $b\ge0$. Near $x$ use coordinates
+in the preceding basis, so $z=x+\sum n_j h_j$.
+Take a smooth cutoff equal to one near zero and supported
+on $\|n/R\|_\infty<1/(8d)$, by evaluating a fixed function
+at $n/R$. Put $a(n)$ equal to this cutoff times $H(z)$.
+For each fixed integer $m$, the pure differences along
+these coordinates satisfy
+\[
+       \|a\|_2\le C R^{d/2-b},\qquad
+       \|D_{e_j}^m a\|_2\le C_m R^{d/2-b-m}.
+\]
+Indeed the product rule uses pure normal differences from
+\eqref{diff}, with the estimates valid also at the bounded
+shifts arising there for $R$ large enough.
+
+For $k=|\alpha|$ take $m>k+d/2$. In the $n$ coordinates
+each original coordinate step, with either sign, is an integer vector of norm
+at most two. Thus their product difference multiplier has
+modulus at most $C_k |t|^k$ for frequencies on $[-\pi,\pi]^d$.
+Fourier inversion, Parseval and Cauchy--Schwarz give
+\begin{align*}
+ |D^\alpha H(x)|
+ &\le C_k
+ \left(\int\frac{|t|^{2k}}{1+(R|t|)^{2m}}\,dt\right)^{1/2}
+ \left(\|a\|_2^2+R^{2m}\sum_j\|D_{e_j}^m a\|_2^2\right)^{1/2}\\
+ &\le C_k' R^{-b-k}.
+\end{align*}
+We used $\sum_j |e^{\mathrm i t_j}-1|^{2m}\ge c_m |t|^{2m}$
+and that the cutoff is one on the finite difference stencil.
+After $u=Rt$ the first integral is bounded by $R^{-d-2k}$
+times $\int_{\mathbb R^d}|u|^{2k}/(1+|u|^{2m})\,du$,
+finite by the strict choice of $m$.
+Taking $F_i=S_i$ and $b=d-2$ proves Theorem~\ref{thm:decay}.\hfill$\square$
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ADS} M. Aizenman, H. Duminil-Copin and V. Sidoravicius,
+Random currents and continuity of Ising model's spontaneous magnetization,
+\emph{Commun. Math. Phys.} \textbf{334} (2015), 719--742.
+\bibitem{Biskup} M. Biskup, Reflection positivity and phase transitions in
+lattice spin models, in \emph{Methods of Contemporary Mathematical
+Statistical Physics}, Lecture Notes in Mathematics \textbf{1970}
+(2009), 1--86. We use the numbering in
+\href{https://arxiv.org/abs/math-ph/0610025v2}{arXiv:math-ph/0610025v2}
+\bibitem{CC} M. Campbell and L. Chayes,
+The isotropic $O(3)$ model and the Wolff representation,
+\emph{J. Phys. A: Math. Gen.} \textbf{31} (1998), L255--L259.
+\bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer,
+Infrared bounds, phase transitions and continuous symmetry breaking,
+\emph{Commun. Math. Phys.} \textbf{50} (1976), 79--95.
+\bibitem{Gang} Zhou Gang, On the continuity of phase transition of
+three-dimensional square-lattice XY models,
+\href{https://arxiv.org/abs/2503.08488}{arXiv:2503.08488}
+\bibitem{GRST} N. Gozlan, C. Roberto, P.-M. Samson and P. Tetali,
+Transport proofs of some discrete variants of the Pr\'ekopa--Leindler
+inequality, \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5)
+\textbf{22} (2021), 1207--1232.
+\href{https://arxiv.org/abs/1905.04038v1}{arXiv:1905.04038v1}
+\bibitem{LT} B. Lees and L. Taggi,
+Site-monotonicity properties for reflection positive measures with
+applications to quantum spin systems,
+\href{https://arxiv.org/abs/2002.12666}{arXiv:2002.12666}
+\end{thebibliography}
+\end{document}
