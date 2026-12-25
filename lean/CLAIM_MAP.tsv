@@ -1,0 +1,11 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1	Section 1	XYHeisenberg.theorem_1_1_continuous_transition	PROVED	Complete proof from Mathlib with no outside inputs for all d >= 3, n in {2, 3}, and unit u in S^{n-1}: 0 < beta_c < infinity (with explicit witness exists beta >= 0, 0 < m(beta) ruling out sInf empty = 0), m(beta_c) = 0, lim_{beta -> beta_c} m(beta) = 0, and for every 0 <= beta <= beta_c a unique stationary zero-field Gibbs state mu that is O(n)-invariant with twoPoint mu x -> 0 along Filter.cofinite.	yes
+Theorem 5.1	Section 5	XYHeisenberg.theorem_5_1_stationary_uniqueness	PROVED	Complete proof from Mathlib with no outside inputs for all d >= 3, n in {2, 3}, and beta > 0: any stationary probability measure mu that is a local limit of periodic zero-field torus measures (L_k >= 3, L_k -> infinity, 0 <= beta_k -> beta) with vanishing block second moment is a zero-field Gibbs state at beta, is O(n)-invariant, and is the unique stationary zero-field Gibbs state at beta.	yes
+Theorem 7.1	Section 7		NOT_FORMALIZED	Convergence under nonconstant boundary spins in a semicircle (n = 2) or intersection of two nonparallel closed hemispheres (n = 3) is not yet formalized in Lean.	no
+Theorem 8.1	Section 8		NOT_FORMALIZED	Regular-axis uniqueness criterion for arbitrary Gibbs states and extremality of mu_beta among all Gibbs states are not yet formalized in Lean.	no
+Corollary 8.2	Section 8		NOT_FORMALIZED	Boundary comparison cost corollary is not yet formalized in Lean.	no
+Theorem 9.1	Section 9		NOT_FORMALIZED	No-coexistence geometric uniqueness criterion for arbitrary Gibbs states is not yet formalized in Lean.	no
+Proposition 10.2	Section 10		NOT_FORMALIZED	Contact separation (Lemma 10.1) and local convergence to mu_beta at spatial infinity (Proposition 10.2) are not yet formalized in Lean.	no
+Theorem 11.1	Section 11		NOT_FORMALIZED	Surface-order total variation bound and hyperplane-translation uniqueness are not yet formalized in Lean.	no
+Proposition 11.2	Section 11		NOT_FORMALIZED	Finitary i.i.d. coding of mu_beta is not yet formalized in Lean.	no
+Theorem 12.1	Section 12		NOT_FORMALIZED	Quantitative O(|x|^{2-d-|alpha|}) pointwise decay of finite differences of the two-point function is not yet formalized in Lean.	no

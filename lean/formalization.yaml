@@ -1,0 +1,135 @@
+version: v0.4
+project:
+  name: >-
+    Continuous phase transition for classical XY and Heisenberg magnets in 3D and higher
+  description: >-
+    Two compared theorems formalize Theorem 1.1 (continuous phase transition, vanishing and
+    continuity of spontaneous magnetization at the critical inverse temperature, uniqueness
+    and O(n)-invariance of the stationary zero-field Gibbs state throughout 0 <= beta <= beta_c,
+    and two-point correlation decay to zero at infinity) and Theorem 5.1 (uniqueness and
+    O(n)-invariance of the stationary zero-field Gibbs state at beta > 0 from any stationary
+    periodic limit with vanishing block second moment) of the source paper for all dimensions
+    d >= 3 and spin dimensions n in {2, 3}. Both theorems are proved directly from Mathlib with
+    no outside inputs, no custom axioms, and no unproved steps of the paper assumed. Later-section
+    extensions of the paper (Theorems 7.1, 8.1, 9.1, 11.1, 12.1, Corollary 8.2, Lemma 10.1, and
+    Propositions 10.2 and 11.2, covering nonconstant hemisphere boundary data, arbitrary Gibbs
+    state criteria and extremality of mu_beta among all Gibbs states, hyperplane-translation
+    uniqueness via finitary coding, and quantitative O(|x|^{2-d-|alpha|}) finite-difference
+    decay) are not formalized in this package.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR]
+  msc2020: ["82B26", "82B20", "60K35", "82B05"]
+sources:
+- title: >-
+    Continuous Phase Transition Proven for Classical XY and Heisenberg Magnets in 3D and Higher
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25484459
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25484459
+  relationship: formalizes
+  note: >-
+    Preprint, December 21, 2026. 10.5281/zenodo.25484459 is the concept DOI for all versions
+    (version 1: doi:10.5281/zenodo.25484460). The Lean files follow version 1 and formalize
+    Theorem 1.1 (continuous phase transition and stationary uniqueness through criticality) and
+    Theorem 5.1 (uniqueness among stationary states at beta > 0 from a stationary periodic limit
+    with vanishing block second moment) unconditionally from Mathlib. Theorems 7.1, 8.1, 9.1,
+    11.1, 12.1, Corollary 8.2, Lemma 10.1, and Propositions 10.2 and 11.2 are not formalized.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Continuous phase transition for classical XY and Heisenberg magnets in 3D and higher
+  abstract: >-
+    Machine-checked proofs in Lean 4 of Theorems 1.1 and 5.1 of the source paper for the
+    nearest-neighbor classical XY (n = 2) and Heisenberg (n = 3) ferromagnets on Z^d (d >= 3),
+    proved completely from Mathlib with no outside inputs and only Lean's three standard axioms.
+    Internally (not separately compared in RegistryChallenge.lean), the library establishes the
+    Frohlich-Simon-Spencer infrared bound on finite tori, free-boundary pressure and upper
+    semicontinuity of spontaneous magnetization, ergodic decomposition for stationary Gibbs
+    states, sequential quantile amplitude ordering with surface-order relative entropy bounds
+    and strict supermodular interaction (for both n = 2 and n = 3), and random-current switching
+    with stationary opening-only cluster uniqueness for the embedded Ising sign models, in order
+    to prove the two compared theorems: stationary uniqueness and O(n)-invariance at beta > 0
+    (Theorem 5.1) and continuity of spontaneous magnetization at criticality with uniqueness and
+    two-point decay throughout 0 <= beta <= beta_c (Theorem 1.1).
+status:
+  completeness: partial
+  scope: >-
+    Two compared theorems formalize Theorem 1.1 and Theorem 5.1 of version 1 of the paper
+    unconditionally from Mathlib with zero outside inputs, zero custom axioms, and zero open
+    steps of the paper assumed. All core definitions (lattice boxes, unit spheres, uniform
+    surface spin measure, finite-volume Gibbs kernels, DLR zero-field Gibbs states,
+    stationarity, O(n)-invariance, periodic torus measures and local limits, free-boundary
+    pressure, spontaneous magnetization, critical inverse temperature, and two-point function)
+    are defined directly on concrete Mathlib objects in XYHeisenberg/Defs/Model.lean.
+    Unformalized later-section results of the paper: Theorem 7.1 (nonconstant hemisphere
+    boundary data), Theorem 8.1 and Corollary 8.2 (regular-axis and boundary-cost criteria for
+    arbitrary Gibbs states, and extremality of mu_beta among all Gibbs states), Theorem 9.1
+    (no-coexistence criterion), Lemma 10.1 and Proposition 10.2 (contact separation and local
+    convergence at spatial infinity), Theorem 11.1 and Proposition 11.2 (surface-order total
+    variation bound, hyperplane-translation uniqueness, and finitary i.i.d. coding), and
+    Theorem 12.1 (quantitative O(|x|^{2-d-|alpha|}) pointwise finite-difference decay).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Theorem 1.1 and Theorem 5.1 match the printed statements in Sections 1 and 5 of version 1
+    directly on real Mathlib objects. In Theorem 1.1, finiteness of beta_c is stated via the
+    explicit witness (exists beta >= 0, 0 < spontaneousMag d n beta u) alongside 0 < beta_c so
+    that Lean's convention sInf empty = 0 on R cannot vacuously satisfy 0 < beta_c. All proofs
+    follow the paper's self-contained architecture (infrared bound, pressure convexity and upper
+    semicontinuity, ergodic decomposition, quantile sorting entropy and strict amplitude
+    supermodularity, embedded Ising random-current switching, and stationary trifurcation)
+    proved entirely inside Lean from Mathlib.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel
+    and lake comparator.
+alignment:
+  namespace: XYHeisenberg
+  statements:
+  - source: >-
+      Theorem 5.1 (uniqueness and O(n)-invariance of the stationary zero-field Gibbs state at
+      beta > 0 from any periodic limit with vanishing block second moment, for d >= 3 and
+      n in {2, 3}), proved directly from Mathlib with no outside input.
+    lean: XYHeisenberg.theorem_5_1_stationary_uniqueness
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.1 (continuous phase transition for classical XY and Heisenberg models in d >= 3,
+      n in {2, 3}: 0 < beta_c < infinity, m(beta_c) = 0, lim_{beta -> beta_c} m(beta) = 0,
+      unique O(n)-invariant stationary zero-field Gibbs state for every 0 <= beta <= beta_c,
+      and two-point correlation decay to zero at infinity), proved directly from Mathlib with
+      no outside input.
+    lean: XYHeisenberg.theorem_1_1_continuous_transition
+    module: RegistryChallenge
+    status: proved
