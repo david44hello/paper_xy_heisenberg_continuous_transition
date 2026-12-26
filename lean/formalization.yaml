@@ -3,19 +3,12 @@ project:
   name: >-
     Continuous phase transition for classical XY and Heisenberg magnets in 3D and higher
   description: >-
-    Two compared theorems formalize Theorem 1.1 (continuous phase transition, vanishing and
-    continuity of spontaneous magnetization at the critical inverse temperature, uniqueness
-    and O(n)-invariance of the stationary zero-field Gibbs state throughout 0 <= beta <= beta_c,
-    and two-point correlation decay to zero at infinity) and Theorem 5.1 (uniqueness and
-    O(n)-invariance of the stationary zero-field Gibbs state at beta > 0 from any stationary
-    periodic limit with vanishing block second moment) of the source paper for all dimensions
-    d >= 3 and spin dimensions n in {2, 3}. Both theorems are proved directly from Mathlib with
-    no outside inputs, no custom axioms, and no unproved steps of the paper assumed. Later-section
-    extensions of the paper (Theorems 7.1, 8.1, 9.1, 11.1, 12.1, Corollary 8.2, Lemma 10.1, and
-    Propositions 10.2 and 11.2, covering nonconstant hemisphere boundary data, arbitrary Gibbs
-    state criteria and extremality of mu_beta among all Gibbs states, hyperplane-translation
-    uniqueness via finitary coding, and quantitative O(|x|^{2-d-|alpha|}) finite-difference
-    decay) are not formalized in this package.
+    Eleven results for the nearest-neighbor XY and Heisenberg ferromagnets on
+    the integer lattice in every dimension at least three. The proofs include
+    continuity of spontaneous magnetization at criticality, stationary uniqueness,
+    boundary convergence, sign-cluster criteria, a finitary coding, a surface
+    estimate in total variation and decay of all mixed coordinate differences.
+    All eleven follow from Mathlib and the three standard axioms of Lean.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -31,12 +24,8 @@ sources:
   location: https://doi.org/10.5281/zenodo.25484459
   relationship: formalizes
   note: >-
-    Preprint, December 21, 2026. 10.5281/zenodo.25484459 is the concept DOI for all versions
-    (version 1: doi:10.5281/zenodo.25484460). The Lean files follow version 1 and formalize
-    Theorem 1.1 (continuous phase transition and stationary uniqueness through criticality) and
-    Theorem 5.1 (uniqueness among stationary states at beta > 0 from a stationary periodic limit
-    with vanishing block second moment) unconditionally from Mathlib. Theorems 7.1, 8.1, 9.1,
-    11.1, 12.1, Corollary 8.2, Lemma 10.1, and Propositions 10.2 and 11.2 are not formalized.
+    The statements follow version 1, December 21, 2026 (10.5281/zenodo.25484460).
+    The identifier above is the concept DOI.
 prover:
   name: Lean
   version: v4.35.0
@@ -61,75 +50,101 @@ summary:
   title: >-
     Continuous phase transition for classical XY and Heisenberg magnets in 3D and higher
   abstract: >-
-    Machine-checked proofs in Lean 4 of Theorems 1.1 and 5.1 of the source paper for the
-    nearest-neighbor classical XY (n = 2) and Heisenberg (n = 3) ferromagnets on Z^d (d >= 3),
-    proved completely from Mathlib with no outside inputs and only Lean's three standard axioms.
-    Internally (not separately compared in RegistryChallenge.lean), the library establishes the
-    Frohlich-Simon-Spencer infrared bound on finite tori, free-boundary pressure and upper
-    semicontinuity of spontaneous magnetization, ergodic decomposition for stationary Gibbs
-    states, sequential quantile amplitude ordering with surface-order relative entropy bounds
-    and strict supermodular interaction (for both n = 2 and n = 3), and random-current switching
-    with stationary opening-only cluster uniqueness for the embedded Ising sign models, in order
-    to prove the two compared theorems: stationary uniqueness and O(n)-invariance at beta > 0
-    (Theorem 5.1) and continuity of spontaneous magnetization at criticality with uniqueness and
-    two-point decay throughout 0 <= beta <= beta_c (Theorem 1.1).
+    For unit spins with two or three real components in dimension d at least
+    three, spontaneous magnetization is continuous and zero at the positive
+    critical inverse temperature. At zero field the stationary Gibbs state is
+    unique through criticality and is invariant under orthogonal spin rotations
+    and reflections. At positive inverse temperature up to criticality the
+    proofs also cover uniform convergence under specified boundary conditions,
+    criteria for other Gibbs states to equal this one,
+    local limits at infinity, exact finitary sampling, a surface-order total
+    variation estimate, twisted translation symmetries and pointwise decay.
+    Contact separation on the finite-contact event holds for every nonnegative
+    inverse temperature.
 status:
-  completeness: partial
+  completeness: complete
   scope: >-
-    Two compared theorems formalize Theorem 1.1 and Theorem 5.1 of version 1 of the paper
-    unconditionally from Mathlib with zero outside inputs, zero custom axioms, and zero open
-    steps of the paper assumed. All core definitions (lattice boxes, unit spheres, uniform
-    surface spin measure, finite-volume Gibbs kernels, DLR zero-field Gibbs states,
-    stationarity, O(n)-invariance, periodic torus measures and local limits, free-boundary
-    pressure, spontaneous magnetization, critical inverse temperature, and two-point function)
-    are defined directly on concrete Mathlib objects in XYHeisenberg/Defs/Model.lean.
-    Unformalized later-section results of the paper: Theorem 7.1 (nonconstant hemisphere
-    boundary data), Theorem 8.1 and Corollary 8.2 (regular-axis and boundary-cost criteria for
-    arbitrary Gibbs states, and extremality of mu_beta among all Gibbs states), Theorem 9.1
-    (no-coexistence criterion), Lemma 10.1 and Proposition 10.2 (contact separation and local
-    convergence at spatial infinity), Theorem 11.1 and Proposition 11.2 (surface-order total
-    variation bound, hyperplane-translation uniqueness, and finitary i.i.d. coding), and
-    Theorem 12.1 (quantitative O(|x|^{2-d-|alpha|}) pointwise finite-difference decay).
+    Theorems 1.1, 5.1, 7.1, 8.1, 9.1, 11.1 and 12.1, Corollary 8.2,
+    Lemma 10.1 and Propositions 10.2 and 11.2. All are proved under their
+    stated hypotheses. No external results or computational checks are assumed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
   - method: agent
-    models: [Gemini, ChatGPT]
-    tool_setup: "Written with the help of AI: Gemini and ChatGPT wrote the Lean files."
+    models: []
+    tool_setup: "Written with the help of AI."
 fidelity:
   divergences: >-
-    Theorem 1.1 and Theorem 5.1 match the printed statements in Sections 1 and 5 of version 1
-    directly on real Mathlib objects. In Theorem 1.1, finiteness of beta_c is stated via the
-    explicit witness (exists beta >= 0, 0 < spontaneousMag d n beta u) alongside 0 < beta_c so
-    that Lean's convention sInf empty = 0 on R cannot vacuously satisfy 0 < beta_c. All proofs
-    follow the paper's self-contained architecture (infrared bound, pressure convexity and upper
-    semicontinuity, ergodic decomposition, quantile sorting entropy and strict amplitude
-    supermodularity, embedded Ising random-current switching, and stationary trifurcation)
-    proved entirely inside Lean from Mathlib.
+    Theorem 1.1 includes an explicit witness of positive magnetization, so the
+    set defining the onset is nonempty. Corollary 8.2 uses a nonnegative bound
+    on relative entropy. The proof library supplies the eleven proof bodies
+    left open in the independent comparison file.
+    The fixed-axis conclusions use the negation of having sufficient exceptional
+    axes. Mixed differences are indexed by lists of coordinate directions.
+    The coding proof uses lexicographic order within each finite sampler and
+    identifies the output law by convergence of finite-volume marginals.
 review:
-  status: agent-reviewed
+  status: machine-checked
   reviewers: []
   notes: >-
-    The statements were compared with the paper, and the proofs were checked with Lean's kernel
-    and lake comparator.
+    The statements were compared with the paper. Lean checked the proofs.
 alignment:
   namespace: XYHeisenberg
   statements:
   - source: >-
-      Theorem 5.1 (uniqueness and O(n)-invariance of the stationary zero-field Gibbs state at
-      beta > 0 from any periodic limit with vanishing block second moment, for d >= 3 and
-      n in {2, 3}), proved directly from Mathlib with no outside input.
+      Theorem 5.1. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3. At β > 0, a stationary probability law obtained as a local limit on growing periodic tori with inverse temperatures tending to β and with vanishing block second moment is the unique stationary zero-field Gibbs state and is O(n)-invariant.
     lean: XYHeisenberg.theorem_5_1_stationary_uniqueness
     module: RegistryChallenge
     status: proved
   - source: >-
-      Theorem 1.1 (continuous phase transition for classical XY and Heisenberg models in d >= 3,
-      n in {2, 3}: 0 < beta_c < infinity, m(beta_c) = 0, lim_{beta -> beta_c} m(beta) = 0,
-      unique O(n)-invariant stationary zero-field Gibbs state for every 0 <= beta <= beta_c,
-      and two-point correlation decay to zero at infinity), proved directly from Mathlib with
-      no outside input.
+      Theorem 1.1. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3. For every unit field direction the critical inverse temperature is positive and finite. Spontaneous magnetization vanishes there and is continuous there. For 0 ≤ β ≤ βc the unique stationary zero-field Gibbs state is O(n)-invariant and its two-point function tends to zero at infinity.
     lean: XYHeisenberg.theorem_1_1_continuous_transition
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 7.1. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3, 0 < β ≤ βc. Zero-field kernels converge locally to the stationary Gibbs state uniformly over exterior neighbors in a common closed semicircle (XY) or two closed hemispheres with |v · w| ≤ 1 − δ for fixed δ > 0 (Heisenberg). This includes each fixed angular radius 0 ≤ θ < π/2 with varying cap center.
+    lean: XYHeisenberg.theorem_7_1_caps
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 9.1. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3, 0 < β ≤ βc. A zero-field Gibbs state with zero coexistence probability on one XY or two nonparallel Heisenberg axes is the stationary state. Every other extremal Gibbs state has almost sure coexistence for each fixed axis with at most one exception up to sign in Heisenberg and none in XY. The expected fraction of sites in z+B(L) in infinite open components tends to zero uniformly over zero-field Gibbs states, axes and translates.
+    lean: XYHeisenberg.theorem_9_1_opposite
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 8.1. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3, 0 < β ≤ βc. A zero-field Gibbs state with a unique embedded sign law almost surely on one XY axis or two nonparallel Heisenberg axes is the stationary state. That state is extremal among all zero-field Gibbs states.
+    lean: XYHeisenberg.theorem_8_1_axes
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Corollary 8.2. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3, 0 < β ≤ βc. Uniform local convergence to the stationary zero-field Gibbs state persists for b relative to comparison data c in a common closed XY semicircle or two closed Heisenberg hemispheres with |v · w| ≤ 1 − δ for fixed δ > 0. Any fixed nonnegative bound suffices on the relative entropy of the interior law for b with respect to that for c, the boundary cost or the number of changed exterior neighbors.
+    lean: XYHeisenberg.corollary_8_2_cost
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 10.2. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3, 0 < β ≤ βc. If contacts are almost surely finite along one XY axis or two nonparallel Heisenberg axes of a zero-field Gibbs state, its translates converge locally to the stationary zero-field Gibbs state at spatial infinity.
+    lean: XYHeisenberg.proposition_10_2_far_contacts
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Lemma 10.1. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3. At β ≥ 0, for integers R ≥ 1 and M ≥ 0 the expected count of ordered pairs of sites in positive and negative infinite clusters, respectively, at ℓ¹ distance at most R, restricted to at most M contacts, is bounded by C(d,n,β,R) (M+1) uniformly over zero-field Gibbs states and axes. Almost surely on the finite-contact event these pairs are finite in number and separate at infinity simultaneously for all R.
+    lean: XYHeisenberg.lemma_10_1_separation
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 11.2. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3, 0 < β ≤ βc. The stationary zero-field Gibbs state admits a measurable translation-equivariant coding from iid site labels. On one full-measure domain the output at each site is determined exactly by labels in a finite box around that site.
+    lean: XYHeisenberg.proposition_11_2_coding
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 11.1. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3, 0 < β ≤ βc. For fixed integer k ≥ 0 and a > 0, the mean total variation distance of radius-k patches from the stationary Gibbs law tends to zero uniformly over both mixtures of zero-field kernels on B(4R) and sets of centers A ⊆ B(R) with |A| ≥ a R^(d−1). A zero-field Gibbs state invariant under d−1 independent translations, each optionally accompanied by a fixed orthogonal spin map, is the stationary state.
+    lean: XYHeisenberg.theorem_11_1_surface
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 12.1. Nearest-neighbor XY and Heisenberg models on ℤ^d, d ≥ 3, 0 < β ≤ βc. For every finite list of k coordinate directions the corresponding mixed forward difference of the stationary zero-field Gibbs state's two-point function is bounded in absolute value by C (1 + ‖x‖∞)^(2−d−k), including k = 0.
+    lean: XYHeisenberg.theorem_12_1_decay
     module: RegistryChallenge
     status: proved

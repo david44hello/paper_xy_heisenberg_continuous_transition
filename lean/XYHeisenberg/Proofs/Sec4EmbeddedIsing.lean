@@ -39,38 +39,6 @@ namespace XYHeisenberg
 
 section EmbeddedIsing
 
-/-- Infinite-volume Ising sign configuration `σ : ℤ^d → Bool`. -/
-abbrev SignConfig (d : ℕ) := Site d → Bool
-
-/-- Glue interior signs `σ : Λ → Bool` to exterior signs `τ : SignConfig d`. -/
-def glueSign {d : ℕ} (Λ : Finset (Site d)) (σ : Λ → Bool) (τ : SignConfig d) : SignConfig d :=
-  fun x => if hx : x ∈ Λ then σ ⟨x, hx⟩ else τ x
-
-/-- Embedded Ising edge coupling `β * r x * r y` on an unordered edge `s(x, y)`. -/
-def embeddedCoupling {d : ℕ} (β : ℝ) (r : Site d → ℝ) : Sym2 (Site d) → ℝ :=
-  Sym2.lift ⟨fun x y => β * r x * r y, fun x y => by ring⟩
-
-/-- Finite-volume embedded Ising Gibbs kernel on `SignConfig d` in volume `Λ` with exterior
-signs `τ` and fixed amplitude environment `r`. -/
-def signGibbsKernel {d : ℕ} (β : ℝ) (r : Site d → ℝ) (Λ : Finset (Site d))
-    (τ : SignConfig d) : Measure (SignConfig d) :=
-  let w : (Λ → Bool) → ℝ := fun σ =>
-    Real.exp (∑ e ∈ touchingEdges Λ,
-      embeddedCoupling β r e * edgeSpin (glueSign Λ σ τ) e)
-  let Z : ℝ := ∑ σ : Λ → Bool, w σ
-  ∑ σ : Λ → Bool, ENNReal.ofReal (w σ / Z) • Measure.dirac (glueSign Λ σ τ)
-
-/-- Zero-field DLR Gibbs state for the embedded Ising specification with environment `r`. -/
-def IsSignGibbsState {d : ℕ} (β : ℝ) (r : Site d → ℝ) (ρ : Measure (SignConfig d)) : Prop :=
-  IsProbabilityMeasure ρ ∧
-    ∀ (Λ : Finset (Site d)) (A : Set (SignConfig d)), MeasurableSet A →
-      ρ A = ∫⁻ τ, signGibbsKernel β r Λ τ A ∂ρ
-
-/-- An amplitude environment `r` has a unique embedded Ising Gibbs measure at inverse
-temperature `β`. -/
-def HasUniqueSignGibbs {d : ℕ} (β : ℝ) (r : Site d → ℝ) : Prop :=
-  ∃! ρ : Measure (SignConfig d), IsSignGibbsState β r ρ
-
 /-! ### Section 1: Lattice and Graph Helpers -/
 
 private lemma mem_box_iff {d : ℕ} {x : Site d} {L : ℕ} :

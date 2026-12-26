@@ -34,12 +34,6 @@ namespace XYHeisenberg
 
 section BondPercolation
 
-/-- Nearest-neighbor bonds of `ℤ^d` indexed by `(x, i)` representing `{x, x + e_i}`. -/
-abbrev LatticeBond (d : ℕ) := Site d × Fin d
-
-/-- Bond configuration `ω : LatticeBond d → Bool` (`true` = open, `false` = closed). -/
-abbrev BondConfig (d : ℕ) := LatticeBond d → Bool
-
 /-- Translation of a bond configuration by `z ∈ ℤ^d`. -/
 def shiftBond {d : ℕ} (z : Site d) (ω : BondConfig d) : BondConfig d :=
   fun b => ω (b.1 + z, b.2)
@@ -47,25 +41,6 @@ def shiftBond {d : ℕ} (z : Site d) (ω : BondConfig d) : BondConfig d :=
 /-- Open all bonds in a finite set `F`. -/
 def openBonds {d : ℕ} (F : Finset (LatticeBond d)) (ω : BondConfig d) : BondConfig d :=
   fun b => if b ∈ F then true else ω b
-
-/-- Simple graph on `Site d` determined by the open bonds of `ω`. -/
-def openBondGraph {d : ℕ} (ω : BondConfig d) : SimpleGraph (Site d) where
-  Adj u v :=
-    (∃ i : Fin d, v = u + unitStep i ∧ ω (u, i) = true) ∨
-    (∃ i : Fin d, u = v + unitStep i ∧ ω (v, i) = true)
-  symm := ⟨fun _ _ h => by rcases h with h1 | h2; exact Or.inr h1; exact Or.inl h2⟩
-  loopless := ⟨fun u h => by
-    rcases h with ⟨i, hi, _⟩ | ⟨i, hi, _⟩
-    · have h0 := congrFun hi i; simp [unitStep] at h0
-    · have h0 := congrFun hi i; simp [unitStep] at h0⟩
-
-/-- The open cluster (connected component) of site `x` in `ω`. -/
-def openCluster {d : ℕ} (ω : BondConfig d) (x : Site d) : Set (Site d) :=
-  {y : Site d | (openBondGraph ω).Reachable x y}
-
-/-- `x` lies in an infinite open cluster of `ω`. -/
-def InInfiniteCluster {d : ℕ} (ω : BondConfig d) (x : Site d) : Prop :=
-  (openCluster ω x).Infinite
 
 /-- `ω` has at most one infinite open cluster. -/
 def AtMostOneInfiniteCluster {d : ℕ} (ω : BondConfig d) : Prop :=

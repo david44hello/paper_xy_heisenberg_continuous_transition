@@ -19,3 +19,9 @@ public import XYHeisenberg.Proofs.Sec4EmbeddedIsing
 public import XYHeisenberg.Proofs.Sec5StationaryUniqueness
 public import XYHeisenberg.Proofs.Sec6MainTheorem
 public import XYHeisenberg.Paper.Statements
+public import XYHeisenberg.Proofs.CriticalWitness
+public import XYHeisenberg.Paper.Section7
+public import XYHeisenberg.Paper.Sections8to10
+public import XYHeisenberg.Proofs.Surgery
+public import XYHeisenberg.Paper.Section11
+public import XYHeisenberg.Paper.Section12

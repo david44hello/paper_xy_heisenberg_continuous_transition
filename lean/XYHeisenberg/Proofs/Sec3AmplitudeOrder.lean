@@ -34,10 +34,6 @@ namespace XYHeisenberg
 
 section AmplitudeOrdering
 
-/-- Amplitude field `x ↦ |u · ω_x|` along a unit vector `u : Spin n`. -/
-def ampField {d n : ℕ} (u : Spin n) (ω : Config d n) : Site d → ℝ :=
-  fun x => |spinDot u (ω x)|
-
 /-- Translation of an amplitude field by `z : Site d`. -/
 def shiftAmp {d : ℕ} (z : Site d) (r : Site d → ℝ) : Site d → ℝ :=
   fun x => r (x + z)

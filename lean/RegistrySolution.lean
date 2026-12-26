@@ -3,9 +3,5 @@ module
 
 public import XYHeisenberg
 
-/-!
-The library proves the two compared declarations under the names used in `RegistryChallenge.lean`:
-`XYHeisenberg.theorem_5_1_stationary_uniqueness` and `XYHeisenberg.theorem_1_1_continuous_transition`
-in `XYHeisenberg/Paper/Statements.lean`.
-The import is public so both theorems are visible through this module. This file declares nothing itself.
--/
+/-! The library supplies the proofs under the same names as the open
+statements of the comparison file. -/

@@ -1,6 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
+public import XYHeisenberg.Defs.Model
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Data.Sym.Sym2
@@ -36,10 +37,6 @@ section FiniteIsingDefs
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- Spin value `±1` associated to a Boolean sign. -/
-def isingSpin (b : Bool) : ℝ :=
-  if b then 1 else -1
-
 lemma isingSpin_sq (b : Bool) : isingSpin b ^ 2 = 1 := by
   cases b <;> norm_num [isingSpin]
 
@@ -74,10 +71,6 @@ lemma spinProd_mul (A B : Finset V) (σ : V → Bool) :
       = (∏ v ∈ A \ B, isingSpin (σ v)) * (∏ v ∈ B \ A, isingSpin (σ v)) *
         ((∏ v ∈ A ∩ B, isingSpin (σ v)) * (∏ v ∈ A ∩ B, isingSpin (σ v))) := by ring
     _ = (∏ v ∈ A \ B, isingSpin (σ v)) * (∏ v ∈ B \ A, isingSpin (σ v)) := by rw [hsq, mul_one]
-
-/-- Edge spin product `σ_u σ_v` on an unordered pair `e = s(u, v)`. -/
-def edgeSpin (σ : V → Bool) : Sym2 V → ℝ :=
-  Sym2.lift ⟨fun u v => isingSpin (σ u) * isingSpin (σ v), fun _ _ => mul_comm _ _⟩
 
 omit [Fintype V] [DecidableEq V] in
 lemma edgeSpin_mk (σ : V → Bool) (u v : V) :

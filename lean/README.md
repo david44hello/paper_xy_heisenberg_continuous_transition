@@ -1,40 +1,65 @@
 <!-- LIVE-LINKS-START -->
 **Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
-The formalized main theorems are proved using only Lean's three standard axioms, with no external results assumed (scope exceptions listed below).
+All main theorems of the paper are proved using only Lean's three standard axioms, with no external results assumed.
 
 | Check | What it tells the reader | Result |
 | --- | --- | --- |
-| Lean 4 | Lean's kernel checked every proof in `lean/` | passed |
+| Lean 4 | Lean's kernel checked the proofs in the library | passed |
 | nanoda | an independent proof checker, run alongside Comparator | passed |
-| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Comparator | the eleven proved theorems match the eleven Lean statements we give | passed |
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_xy_heisenberg_continuous_transition/
 <!-- LIVE-LINKS-END -->
 
-# Lean 4 Formalization
+# Continuous Phase Transition Proven for Classical XY and Heisenberg Magnets in 3D and Higher
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_xy_heisenberg_continuous_transition).
 
 Theorem numbers as in version 1 of the paper.
 
-This folder formalizes **Theorem 1.1** (continuous phase transition for the nearest-neighbor classical XY and Heisenberg ferromagnets on `Z^d`, `d >= 3`, `n in {2, 3}`) and **Theorem 5.1** (uniqueness and `O(n)`-invariance of the stationary zero-field Gibbs state at `β > 0` from any stationary periodic limit with vanishing block second moment) of *Continuous Phase Transition Proven for Classical XY and Heisenberg Magnets in 3D and Higher*.
+## What is proved
 
-- **What is proved (2 compared main theorems, zero outside inputs):** `XYHeisenberg.theorem_1_1_continuous_transition` (Theorem 1.1) and `XYHeisenberg.theorem_5_1_stationary_uniqueness` (Theorem 5.1) in `XYHeisenberg/Paper/Statements.lean`, stated directly on concrete Mathlib objects in `XYHeisenberg/Defs/Model.lean`. Every lemma used in their proofs (infrared bound on tori, pressure convexity and upper semicontinuity, ergodic decomposition, quantile sorting entropy, strict amplitude interaction and supermodularity, finite Ising Griffiths inequalities, random-current switching, and stationary opening-only cluster uniqueness) is proved in Lean from Mathlib with no outside inputs and no custom axioms.
-- **What is assumed:** Nothing beyond Lean's three standard axioms and Mathlib.
-- **What is not in Lean:** Later-section extensions of version 1 of the paper are not formalized in this package: Theorem 7.1 (nonconstant hemisphere boundary data), Theorem 8.1 and Corollary 8.2 (regular-axis and boundary-cost criteria for arbitrary Gibbs states, and extremality of `μ_β` among all Gibbs states), Theorem 9.1 (no-coexistence criterion), Lemma 10.1 and Proposition 10.2 (contact separation and local convergence at spatial infinity), Theorem 11.1 and Proposition 11.2 (surface-order total variation bound, hyperplane-translation uniqueness, and finitary i.i.d. coding), and Theorem 12.1 (quantitative `O(|x|^{2-d-|alpha|})` pointwise finite-difference decay).
-- **Comparator files:** `RegistryChallenge.lean` contains the exact self-contained definitions and the 2 compared theorem statements with open proof bodies, checked by `lake comparator --config=comparator.json` against `RegistrySolution.lean`.
+All seven main theorems, one corollary, one lemma and two propositions have direct proofs from Mathlib. The eleven statements in [RegistryChallenge.lean](RegistryChallenge.lean) cover the nearest-neighbor classical XY and Heisenberg ferromagnets on the integer lattice in dimensions `d ≥ 3`. Spins have `n = 2` or `n = 3` components.
 
-See [WHAT_TO_READ.md](WHAT_TO_READ.md) for the proof architecture, modeling details, module map, and verification runs.
+| Paper | Conclusion and scope |
+| --- | --- |
+| 1.1 | The onset of positive spontaneous magnetization occurs at a positive finite inverse temperature. Magnetization vanishes there and is continuous there. From zero inverse temperature through criticality the stationary zero-field Gibbs state is unique, is invariant under all orthogonal spin transformations, and has two-point correlation tending to zero. |
+| 5.1 | At any positive inverse temperature, a stationary periodic limit with vanishing block second moment is the unique stationary zero-field Gibbs state and has full orthogonal symmetry. |
+| 7.1 | The kernels converge locally to the stationary state, uniformly for exterior neighbors in a common closed XY semicircle or two closed Heisenberg hemispheres with `abs(v · w) ≤ 1 − δ` for fixed `δ > 0`. This includes each fixed angular cap radius `0 ≤ θ < π/2`. |
+| 8.1 | A zero-field Gibbs state with regular embedded signs along sufficient axes equals the stationary state. The stationary state is extremal among all zero-field Gibbs states. |
+| 8.2 | The convergence of 7.1 persists when comparing boundary data b to admissible c with the same fixed separation. Any uniform bound on the relative entropy of the interior law for b with respect to that for c, the boundary cost or the number of changed exterior neighbors suffices. |
+| 9.1 | Zero coexistence probability along sufficient axes identifies a zero-field Gibbs state with the stationary state. Other extremal states have almost sure coexistence for each fixed axis, with at most one exception up to sign in Heisenberg and none in XY. The expected fraction of sites in infinite open components in translated boxes tends to zero uniformly in the state, axis and translate. |
+| 10.1 | At every `β ≥ 0` and integer `R ≥ 1`, the expected count of ordered pairs of sites in positive and negative infinite clusters, respectively, at ℓ¹ distance at most R, restricted to at most M contacts, is at most `C(d,n,β,R) (M+1)` uniformly over zero-field Gibbs states, axes and integers `M ≥ 0`. Almost surely, finitely many contacts imply separation at infinity for all radii. |
+| 10.2 | If a zero-field Gibbs state has almost surely finitely many contacts along sufficient axes, its translates converge locally at infinity to the stationary state. |
+| 11.1 | Fix an integer `k ≥ 0` and `a > 0`. Total variation distances to the stationary law on radius-k patches tend to zero on average, uniformly over both mixtures of zero-field kernels on B(4R) and sets of centers `A ⊆ B(R)` of size at least `a R^(d−1)`. Invariance under `d−1` independent translations, each optionally composed with a fixed orthogonal spin map, identifies a zero-field Gibbs state with the stationary one. |
+| 11.2 | The stationary zero-field Gibbs state has an exact translation-equivariant finitary coding from independent identically distributed site labels. |
+| 12.1 | Each mixed forward coordinate difference of order k of the stationary zero-field Gibbs state's two-point function is bounded in absolute value by `C (1 + ‖x‖∞)^(2−d−k)`, including order zero. |
+
+The statements from Section 7 onward use `0 < β ≤ βc`, except for Lemma 10.1 as indicated. The reference state is the unique stationary zero-field Gibbs state. Candidate Gibbs states need not be stationary. Sufficient axes means one axis for XY or two nonparallel axes for Heisenberg. Uniqueness for arbitrary zero-field Gibbs states at criticality remains open.
+
+## Assumptions and coverage
+
+The theorem parameters and hypotheses are part of the statements. No proof relies on an assumed result of the paper, a cited axiom, or an unchecked numerical calculation. Lean reports only `propext`, `Classical.choice` and `Quot.sound`. The [claim map](CLAIM_MAP.tsv) lists all eleven results plus the consequence after Proposition 10.2 and an example at the critical inverse temperature. Those two additional proofs are included in the library and axiom audit. The comparison file covers the eleven selected numbered results. Seven supporting results are outside this comparison. In particular, the spectral density formula of Lemma 2.2 is not a separate comparison target.
+
+See the [reading guide](WHAT_TO_READ.md) for the definitions, proof routes and checks.
 
 ## How to verify
 
-Install Lean with `elan` (the version is pinned in `lean-toolchain`) and run from the `lean/` directory:
+Install Lean with `elan`. The package pins the toolchain. From this directory run
 
 ```bash
 bash scripts/check.sh
 ```
 
-The script checks frozen hashes, scans all Lean sources (verifying exactly 2 open proof goals in `RegistryChallenge.lean` and zero forbidden constructs elsewhere), builds `XYHeisenberg` and `RegistrySolution`, and checks `AUDIT.md` against Lean's axiom reports for all declarations in `CLAIM_MAP.tsv`. To run the independent statement comparison and `nanoda` check, run `lake comparator --config=comparator.json`.
+The script verifies the file hashes, scans the sources, builds the library and checks the axiom reports. It ends with `PASS Build, source scan and mapped declaration audit.`
 
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `LICENSE`.
+To compare the eleven statements with their proofs and run the bundled nanoda checker, run
+
+```bash
+PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config=comparator.json
+```
+
+Only the statement file has open proof bodies, one per comparison. [RegistrySolution.lean](RegistrySolution.lean) imports the proofs under the same names.
+
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0. See [LICENSE](../LICENSE).

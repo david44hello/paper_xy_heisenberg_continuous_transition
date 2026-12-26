@@ -4,7 +4,16 @@
   "definition_names": [],
   "theorem_names": [
     "XYHeisenberg.theorem_5_1_stationary_uniqueness",
-    "XYHeisenberg.theorem_1_1_continuous_transition"
+    "XYHeisenberg.theorem_1_1_continuous_transition",
+    "XYHeisenberg.theorem_7_1_caps",
+    "XYHeisenberg.theorem_9_1_opposite",
+    "XYHeisenberg.theorem_8_1_axes",
+    "XYHeisenberg.corollary_8_2_cost",
+    "XYHeisenberg.proposition_10_2_far_contacts",
+    "XYHeisenberg.lemma_10_1_separation",
+    "XYHeisenberg.proposition_11_2_coding",
+    "XYHeisenberg.theorem_11_1_surface",
+    "XYHeisenberg.theorem_12_1_decay"
   ],
   "permitted_axioms": [
     "propext",
