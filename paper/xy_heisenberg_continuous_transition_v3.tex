@@ -34,7 +34,7 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25484460}{December 21, 2026, 10:44 UTC}\footnotemark[1]
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25484460}{December 21, 2026, 10:44 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/CMXQU.RJUNE}{mathpreprints.org/CMXQU.RJUNE}
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -56,12 +56,14 @@ rules out order of the embedded Ising signs. A local sampling rule
 from independent labels gives the result with fewer translation
 symmetries.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/main/timestamps}{timestamp proofs} on GitHub):
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/CMXQU.RJUNE}{mathpreprints.org/CMXQU.RJUNE} and \href{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
 \raggedright
-\item \textbf{2026-12-21, 10:42 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/v1}).
-\item \textbf{2026-12-21, 10:44 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25484460}{doi:10.5281/zenodo.25484460} (latest version at \href{https://doi.org/10.5281/zenodo.25484459}{doi:10.5281/zenodo.25484459}).
-\item \textbf{2026-12-26, 07:20 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25649118}{doi:10.5281/zenodo.25649118} $\cdot$ \href{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/v2}{GitHub v2}
+\item \textbf{2026-12-21, 10:44 UTC} --- This paper, v1: \href{https://doi.org/10.5281/zenodo.25484460}{doi:10.5281/zenodo.25484460} (latest \href{https://doi.org/10.5281/zenodo.25484459}{25484459}) \textperiodcentered{} \href{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/v1}{GitHub v1}
+\item \textbf{2026-12-26, 07:20 UTC} --- This paper, v2: \href{https://doi.org/10.5281/zenodo.25649118}{doi:10.5281/zenodo.25649118} \textperiodcentered{} \href{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.08243}{Hexagon 2612.08243}
+\item \textbf{2026-12-27, 07:09 UTC} --- S. Cao, X. Yu, and X. Li, \href{https://hexagonmath.org/2612.09108}{Hexagon 2612.09108} (cites Hexagon 2612.08243)
+\item \textbf{2026-12-27, 07:23 UTC} --- S. Cao, X. Yu, and X. Li, \href{https://hexagonmath.org/2612.09114}{Hexagon 2612.09114} (cites Hexagon 2612.08243)
+\item \textbf{2026-12-30, 22:18 UTC} --- This paper, v3: \href{https://doi.org/10.5281/zenodo.25811843}{doi:10.5281/zenodo.25811843} (latest \href{https://doi.org/10.5281/zenodo.25484459}{25484459}) \textperiodcentered{} \href{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/v3}{GitHub v3}
 \end{itemize}}
 \footnotetext[2]{\raggedright\renewcommand{\UrlFont}{\ttfamily\scriptsize}\mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -164,6 +166,50 @@ plane determines the joint absolute coordinates in the Heisenberg
 case. All the comparisons of bond energies used below are for
 one- or two-component spins.
 
+Subsequent to this paper's initial public release on Zenodo,
+Barez~\cite{Barez} and Cao, Yu, and Li~\cite{CYL1,CYL2} posted preprints
+proving continuity of the spontaneous magnetization and uniqueness of the
+translation-invariant critical Gibbs state for the nearest-neighbor
+classical XY and Heisenberg models.
+Since its first version, this paper also establishes uniqueness under
+hyperplane translations alone, exact local sampling from independent
+labels, pointwise correlation decay with all finite differences, and
+boundary-cap convergence for Heisenberg spins, whereas those later
+preprints reach broader spin families, finite-range interactions, and
+quantum XY models.
+The full public chronology, with dated Zenodo and GitHub links and
+cryptographic timestamp proofs, is presented in Footnote~1 on page~1.
+Specifically, in addition to Theorem~\ref{thm:main}, the initial version
+already establishes uniqueness of the critical Gibbs state under $d-1$
+linearly independent lattice translations (even when accompanied by
+fixed orthogonal spin rotations) together with surface-density
+convergence (Theorem~\ref{thm:surface}), finitary equivariant sampling
+from independent site labels (Proposition~\ref{prop:coding}), pointwise
+$O(r^{2-d})$ correlation decay and bounds on all mixed finite
+differences (Theorem~\ref{thm:decay}), local convergence for Heisenberg
+boundary spins in the intersection of two closed hemispheres
+(Theorem~\ref{thm:caps}), and opposite-sign cluster and contact criteria
+for arbitrary Gibbs states (Theorems~\ref{thm:axes}
+and~\ref{thm:opposite} and Proposition~\ref{prop:farcontacts}); for the
+XY model, closed-semicircle boundary convergence is also obtained
+in~\cite{CYL2}. On the other hand, for the nearest-neighbor classical
+$O(N)$ model with any $N\ge2$, Barez~\cite{Barez} uses Lee--Yang
+analyticity to classify all Gibbs states invariant under translations or
+finite-index sublattices at all positive finite temperatures, and
+deduces differentiability of the zero-field pressure and continuity of
+the magnetization for all $\beta>0$. In~\cite{CYL1}, Cao, Yu, and Li
+establish critical continuity for all classical bilinear $O(N)$ models
+with $N\ge2$ (for both spherical and quartic $\phi^4_d$ spins, with
+nearest-neighbor or reflection-positive finite-range interactions),
+together with zero latent heat and critical uniqueness for
+$N\in\{2,3,4\}$; they also prove critical continuity and zero latent
+heat for all finite-spin nearest-neighbor quantum XY ferromagnets, along
+with uniqueness of the critical KMS state for spin $1/2$.
+In~\cite{CYL2}, they establish a finite-range XY bridge for $d\ge2$,
+global $SO(2)$-invariance and uniform two-point decay for arbitrary
+critical Gibbs states of the classical XY model, and critical continuity
+in $d\ge3$ for the Villain and complex scalar $O(2)$ models.
+
 \section{A critical state with no magnetization}\label{sec:infrared}
 
 \begin{lemma}\label{lem:pressure}
@@ -206,7 +252,7 @@ spin direction at a time. In particular the quadratic norm
 is the sum of the squared gradient components, as on p.~82
 of that reference. The factor
 $n$ below comes from summing these directions.
-Write $T=(\mathbb Z/L\mathbb Z)^d$ for
+For $\beta>0$, write $T=(\mathbb Z/L\mathbb Z)^d$ for
 an even torus with $L\ge4$, and let
 \[
  C_T(x)=\langle S_0\cdot S_x\rangle_T,\qquad
@@ -276,7 +322,7 @@ the Lipschitz bound on $\tanh$. Iteration from the boundary gives
 zero in the limit when $2d\beta<1$. The conditional sign identity
 is detailed in Section~\ref{sec:signs}.
 
-For any periodic limit at fixed $\beta>0$, the spectral probability
+For any periodic limit along even tori at fixed $\beta>0$, the spectral probability
 measures $|T|^{-1}\sum_k\widehat C_T(k)\delta_k$ converge along the
 same sequence since every Fourier coefficient converges. Away from
 zero (and in fact for the sum omitting zero), the upper bound in
@@ -1492,6 +1538,10 @@ outside growing boxes tends to infinity.
 \end{lemma}
 
 \begin{proof}
+At $\beta=0$ all bonds are closed almost surely and both colors have empty
+infinite-component sets. Hence the estimate and separation hold. Suppose
+now that $\beta>0$.
+
 Each indicated pair yields a simple path of length at most $R$
 between opposite infinite components whose internal vertices
 belong to finite components. Indeed, shorten a shortest path using
@@ -1506,8 +1556,9 @@ $\{s:s\cdot u>1/2\}$. Keep all bonds incident to $v_0$ unchanged
 except for the edge to $v_1$. Open the successive edges through
 $v_{k-1}$, leaving the last edge to $v_k$ closed. Close all
 other edges incident to $v_1,\ldots,v_{k-1}$.
-In this instruction any edge to $v_0$ kept unchanged is already
-closed unless it is the first edge to be opened. Only finite
+Any edge from an internal path vertex to $v_0$, other than the first
+path edge, was already closed since that vertex belonged to a finite
+component. Only finite
 components are cut. The two original unions of infinite components
 persist, and the newly added infinite-component sites are exactly
 the internal vertices of the path. Thus the last edge is now a
@@ -2072,13 +2123,16 @@ finite by the strict choice of $m$.
 Taking $F_i=S_i$ and $b=d-2$ proves Theorem~\ref{thm:decay}.\hfill$\square$
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \raggedright
 \bibitem{ADS} M. Aizenman, H. Duminil-Copin and V. Sidoravicius,
 Random currents and continuity of Ising model's spontaneous magnetization,
 \emph{Commun. Math. Phys.} \textbf{334} (2015), 719--742.
+\bibitem{Barez} S. Barez, Translation-invariant Gibbs states of the classical
+$O(N)$ model,
+\href{https://hexagonmath.org/2612.07648}{Hexagon 2612.07648}
 \bibitem{Biskup} M. Biskup, Reflection positivity and phase transitions in
 lattice spin models, in \emph{Methods of Contemporary Mathematical
 Statistical Physics}, Lecture Notes in Mathematics \textbf{1970}
@@ -2087,6 +2141,13 @@ Statistical Physics}, Lecture Notes in Mathematics \textbf{1970}
 \bibitem{CC} M. Campbell and L. Chayes,
 The isotropic $O(3)$ model and the Wolff representation,
 \emph{J. Phys. A: Math. Gen.} \textbf{31} (1998), L255--L259.
+\bibitem{CYL1} S. Cao, X. Yu and X. Li, Lorentz-cone Lee--Yang theory and
+critical continuity for classical $O(N)$ and quantum XY ferromagnets,
+\href{https://hexagonmath.org/2612.09108}{Hexagon 2612.09108}
+\bibitem{CYL2} S. Cao, X. Yu and X. Li, Continuity of the phase transition in
+three- and higher-dimensional classical XY, Villain, and complex scalar $O(2)$
+models,
+\href{https://hexagonmath.org/2612.09114}{Hexagon 2612.09114}
 \bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer,
 Infrared bounds, phase transitions and continuous symmetry breaking,
 \emph{Commun. Math. Phys.} \textbf{50} (1976), 79--95.

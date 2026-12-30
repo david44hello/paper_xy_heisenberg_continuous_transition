@@ -1,10 +1,11 @@
 # Continuous Phase Transition Proven for Classical XY and Heisenberg Magnets in 3D and Higher
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-26)  
+**Version:** `v3` (2026-12-30)  
 **Permanent record:** https://mathpreprints.org/CMXQU.RJUNE  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25649118  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25484459
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25811843  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25484459  
+**Hexagon Math:** https://hexagonmath.org/2612.08243
 
 ## Abstract
 
@@ -14,14 +15,14 @@ We prove that spontaneous magnetization vanishes continuously at the onset of or
 
 Lean 4 source: https://github.com/david44hello/paper_xy_heisenberg_continuous_transition/tree/v1.02/lean (checked with `lake comparator` using `nanoda` 0.4.32; also mirrored at `main/lean`). All 11 checked statements (all 7 main theorems — Theorems 1.1, 5.1, 7.1, 8.1, 9.1, 11.1, and 12.1 — plus Corollary 8.2, Lemma 10.1, and Propositions 10.2 and 11.2) are formally proved directly from Mathlib using only Lean's three standard axioms, with no external results assumed, no custom axioms, and no steps of this paper's own proof assumed; see [`lean/README.md`](lean/README.md).
 
-Theorem numbers as in version 2 of the paper.
+Theorem numbers as in version 3 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_xy_heisenberg_continuous_transition/
 
 ## Contents
 
-- `paper/xy_heisenberg_continuous_transition_v2.pdf`: the paper (v2, 25 pages).
-- `paper/xy_heisenberg_continuous_transition_v2.tex`: its LaTeX source.
+- `paper/xy_heisenberg_continuous_transition_v3.pdf`: the paper (v3, 26 pages).
+- `paper/xy_heisenberg_continuous_transition_v3.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
